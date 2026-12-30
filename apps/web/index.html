@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="카페 주문 서비스 하나로 React 전체를 배우는 학습 프로젝트" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>한빛 카페 · React Lab</title>
+    <script>
+      // React가 뜨기 전에 테마를 정합니다. 나중에 정하면 다크 모드에서 흰 화면이 한 번 번쩍입니다.
+      (function () {
+        var saved = localStorage.getItem('react-lab:theme');
+        var dark =
+          saved === 'dark' ||
+          (saved !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

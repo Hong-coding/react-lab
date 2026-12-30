@@ -1,0 +1,15 @@
+/* 화면에서는 .track이 "_track_1a2b3" 같은 이름으로 바뀝니다. 다른 파일의 .track과 겹치지 않습니다. */
+.track {
+  height: 18px;
+  overflow: hidden;
+  border-radius: 9px;
+  background: var(--surface-2);
+}
+
+.track > div {
+  /* 숫자는 자바스크립트가 넘기고, 움직임과 색은 CSS가 정합니다. */
+  width: calc(var(--percent) * 1%);
+  height: 100%;
+  background: var(--accent);
+  transition: width 0.25s;
+}

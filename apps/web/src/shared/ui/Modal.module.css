@@ -1,0 +1,39 @@
+.layer {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+}
+
+.backdrop {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  background: rgb(10 14 24 / 55%);
+}
+
+.box {
+  position: relative;
+  display: grid;
+  gap: 14px;
+  width: min(440px, 100%);
+  max-height: calc(100dvh - 32px);
+  padding: 22px;
+  overflow: auto;
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: 0 20px 50px rgb(0 0 0 / 30%);
+}
+
+.box h2,
+.box p {
+  margin: 0;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}

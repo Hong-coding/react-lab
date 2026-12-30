@@ -92,7 +92,7 @@ sequenceDiagram
 | POST         | `/api/auth/login`         | 없음              | 로그인. 토큰은 httpOnly 쿠키로 내려감                |
 | POST         | `/api/auth/refresh`       | 갱신 쿠키         | 접근 토큰 다시 받기                                  |
 | POST         | `/api/auth/logout`        | 없음              | 세션 삭제                                            |
-| GET          | `/api/auth/me`            | 로그인            | 내 정보                                              |
+| GET | `/api/auth/me` | 없음 | 내 정보. 로그인한 적이 없으면 `null`, 토큰이 만료됐으면 401 |
 | GET          | `/api/categories`         | 없음              | 분류 목록                                            |
 | GET          | `/api/products`           | 없음              | 목록. `q, category, sort, available, page, pageSize` |
 | GET          | `/api/products/:id`       | 없음              | 상세                                                 |

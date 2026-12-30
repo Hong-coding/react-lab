@@ -1,0 +1,127 @@
+.skip {
+  position: absolute;
+  top: -60px;
+  left: 12px;
+  z-index: 80;
+  padding: 8px 14px;
+  border-radius: 8px;
+  background: var(--accent);
+  color: #1b2438;
+}
+
+.skip:focus {
+  top: 10px;
+}
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+
+.inner {
+  display: flex;
+  align-items: center;
+  gap: 6px 20px;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 9px 20px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text);
+  font-size: 1.05rem;
+  font-weight: 800;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.nav {
+  display: flex;
+  gap: 4px;
+  flex: 1;
+}
+
+.nav a {
+  padding: 6px 11px;
+  border-radius: 8px;
+  color: var(--text-soft);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.nav a:hover {
+  background: var(--surface-2);
+}
+
+/* NavLink는 지금 주소와 맞으면 aria-current="page"를 붙여 줍니다. */
+.nav a[aria-current='page'] {
+  background: var(--accent-soft);
+  color: var(--text);
+  font-weight: 700;
+}
+
+.tools {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.progress {
+  height: 2px;
+}
+
+.progress[data-active='true'] {
+  background: linear-gradient(90deg, transparent, var(--accent), transparent) 0 0 / 40% 100%
+    no-repeat;
+  animation: slide 1s linear infinite;
+}
+
+@keyframes slide {
+  from {
+    background-position: -70% 0;
+  }
+
+  to {
+    background-position: 170% 0;
+  }
+}
+
+.main {
+  max-width: 1180px;
+  min-height: 70dvh;
+  margin: 0 auto;
+  /* 아래쪽에 학습 도구 버튼이 떠 있어 마지막 내용이 가려지지 않게 비워 둡니다. */
+  padding: 26px 20px 96px;
+}
+
+.main:focus {
+  outline: none;
+}
+
+@media (max-width: 760px) {
+  .inner {
+    flex-wrap: wrap;
+    padding: 9px 14px;
+  }
+
+  .nav {
+    order: 3;
+    flex: 1 0 100%;
+    margin: 0 -4px;
+    overflow-x: auto;
+  }
+
+  .tools {
+    margin-left: auto;
+  }
+
+  .main {
+    padding: 18px 14px 96px;
+  }
+}

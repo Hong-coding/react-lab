@@ -1,0 +1,31 @@
+/* 코드는 밝은 화면에서도 어두운 바탕에 둡니다. 설명 글과 눈으로 바로 구분됩니다. */
+.code {
+  max-height: 560px;
+  margin: 0;
+  padding: 12px 0;
+  overflow: auto;
+  border-radius: 8px;
+  background: #1b2130;
+  color: #dbe2f0;
+  font-family: Consolas, 'D2Coding', monospace;
+  font-size: 0.86rem;
+  line-height: 1.6;
+  tab-size: 2;
+  word-break: normal;
+  overflow-wrap: normal;
+}
+
+.code > div {
+  width: max-content;
+  min-width: 100%;
+  padding-right: 16px;
+}
+
+.no {
+  display: inline-block;
+  width: 3.2em;
+  padding-right: 1.1em;
+  color: #7d89a3;
+  text-align: right;
+  user-select: none;
+}

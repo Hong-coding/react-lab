@@ -23,6 +23,11 @@ export function authRoutes(auth: AuthService, config: Config): Router {
     res.cookie(REFRESH_COOKIE, tokens.refreshToken, { ...base, path: refreshPath, maxAge });
   };
 
+  const clearTokens = (res: Response) => {
+    res.clearCookie(ACCESS_COOKIE, { ...base, path: '/api' });
+    res.clearCookie(REFRESH_COOKIE, { ...base, path: refreshPath });
+  };
+
   router.post('/login', async (req, res) => {
     const input = parse(loginSchema, req.body);
     const { user, tokens } = await auth.login(input, req.ip ?? '');
@@ -31,19 +36,26 @@ export function authRoutes(auth: AuthService, config: Config): Router {
   });
 
   router.post('/refresh', (req, res) => {
-    setTokens(res, auth.refresh(readToken(req.cookies[REFRESH_COOKIE])));
+    try {
+      setTokens(res, auth.refresh(readToken(req.cookies[REFRESH_COOKIE])));
+    } catch (error) {
+      // 더는 쓸 수 없는 쿠키를 지웁니다. 남겨 두면 다음 방문 때도 만료 → 갱신 실패를 되풀이합니다.
+      clearTokens(res);
+      throw error;
+    }
     res.status(204).end();
   });
 
   router.post('/logout', (req, res) => {
     auth.logout(readToken(req.cookies[REFRESH_COOKIE]));
-    res.clearCookie(ACCESS_COOKIE, { ...base, path: '/api' });
-    res.clearCookie(REFRESH_COOKIE, { ...base, path: refreshPath });
+    clearTokens(res);
     res.status(204).end();
   });
 
+  // 로그인한 적이 없으면 오류가 아니라 null입니다. 쿠키가 있는데 만료됐을 때만 401을 줘서
+  // 화면이 "갱신을 시도할 때"와 "그냥 손님일 때"를 구분할 수 있게 합니다.
   router.get('/me', (req, res) => {
-    res.json(currentUser(req));
+    res.json(req.cookies[ACCESS_COOKIE] ? currentUser(req) : null);
   });
 
   return router;

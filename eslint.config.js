@@ -26,6 +26,8 @@ export default defineConfig([
     languageOptions: { globals: globals.browser },
     rules: {
       'no-console': 'error',
+      // role은 우리 컴포넌트의 props 이름으로도 쓰므로 HTML 요소만 검사합니다.
+      'jsx-a11y/aria-role': ['error', { ignoreNonDOM: true }],
       'react-refresh/only-export-components': ['warn', { allowConstantExport: true }],
     },
   },

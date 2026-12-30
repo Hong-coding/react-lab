@@ -1,0 +1,23 @@
+.region {
+  position: fixed;
+  top: 72px;
+  right: 16px;
+  z-index: 70;
+  display: grid;
+  gap: 8px;
+  width: min(320px, calc(100vw - 32px));
+  pointer-events: none;
+}
+
+.toast {
+  padding: 12px 14px;
+  border-left: 4px solid var(--accent);
+  border-radius: 8px;
+  background: var(--ink);
+  color: var(--on-ink);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 22%);
+}
+
+.toast[data-tone='error'] {
+  border-left-color: var(--danger);
+}

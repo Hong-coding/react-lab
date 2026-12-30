@@ -1,0 +1,41 @@
+{
+  "name": "react-lab",
+  "version": "1.0.0",
+  "private": true,
+  "description": "화면 → API → DB까지 실제로 도는 카페 주문 서비스로 React를 배우는 학습 프로젝트",
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "dev": "concurrently -k -n api,web -c yellow,cyan \"npm run dev -w @react-lab/api\" \"npm run dev -w @react-lab/web\"",
+    "dev:api": "npm run dev -w @react-lab/api",
+    "dev:web": "npm run dev -w @react-lab/web",
+    "build": "npm run build -w @react-lab/web && npm run build -w @react-lab/api",
+    "start": "npm run start -w @react-lab/api",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "lint": "eslint . && prettier --check .",
+    "format": "prettier --write .",
+    "test": "npm run test --workspaces --if-present",
+    "test:e2e": "playwright test",
+    "db:reset": "npm run db:reset -w @react-lab/api"
+  },
+  "devDependencies": {
+    "@eslint/js": "9.39.5",
+    "@playwright/test": "1.66.1",
+    "@types/node": "24.19.5",
+    "concurrently": "10.1.0",
+    "eslint": "9.39.5",
+    "eslint-plugin-jsx-a11y": "6.10.2",
+    "eslint-plugin-react-hooks": "7.1.1",
+    "eslint-plugin-react-refresh": "0.5.8",
+    "globals": "17.15.1",
+    "prettier": "3.10.3",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.79.0"
+  }
+}

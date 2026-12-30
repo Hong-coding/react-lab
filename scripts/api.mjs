@@ -98,7 +98,17 @@ const commands = {
 
   async test() {
     findJava();
-    process.exit(await maven(['test', ...rest]));
+    const reports = path.join(target, 'surefire-reports');
+    rmSync(reports, { recursive: true, force: true });
+    const code = await maven(['test', ...rest]);
+    // Maven을 조용히(-q) 부르면 통과했을 때 아무 말이 없습니다. 몇 개가 돌았는지 알려 줍니다.
+    const count = globSync('*.xml', { cwd: reports })
+      .map((file) =>
+        /<testsuite [^>]*\btests="(\d+)"/.exec(readFileSync(path.join(reports, file), 'utf8')),
+      )
+      .reduce((sum, match) => sum + Number(match?.[1] ?? 0), 0);
+    if (code === 0) console.log(`API 테스트 ${count}개가 통과했습니다.`);
+    process.exit(code);
   },
 
   /** 예시 데이터를 처음 상태로 되돌립니다. 다음에 서버를 켤 때 Flyway가 다시 만듭니다. */

@@ -104,7 +104,11 @@ async function send(path: string, options: RequestOptions): Promise<Response> {
     end?.({ status: cancelled ? 'cancelled' : 'network', body: '' });
     // 취소는 우리가 시킨 일이므로 "오류"로 바꾸지 않고 그대로 던집니다.
     if (cancelled) throw error;
-    throw new ApiError(0, 'NETWORK', '서버에 연결하지 못했습니다. API 서버가 켜져 있는지 확인해 주세요.');
+    throw new ApiError(
+      0,
+      'NETWORK',
+      '서버에 연결하지 못했습니다. API 서버가 켜져 있는지 확인해 주세요.',
+    );
   }
 }
 

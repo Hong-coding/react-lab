@@ -6,6 +6,7 @@ import { CartCount } from '@/features/cart/CartCount';
 import { OrderNotifier } from '@/features/orders/OrderNotifier';
 import { ThemeSwitch } from '@/features/theme/ThemeSwitch';
 import { LabPanel } from '@/devtools/LabPanel';
+import { useLabStore } from '@/devtools/labStore';
 import { AppRenderBadge } from '@/devtools/RenderBadge';
 import styles from './AppLayout.module.css';
 
@@ -20,6 +21,7 @@ const QueryDevtools = import.meta.env.DEV
 export function AppLayout() {
   const navigation = useNavigation();
   const user = useCurrentUser();
+  const labOpen = useLabStore((s) => s.open);
 
   return (
     <>
@@ -56,7 +58,8 @@ export function AppLayout() {
       {user && <OrderNotifier />}
       <LabPanel />
       <ScrollRestoration />
-      {QueryDevtools && (
+      {/* 열지 않았을 때는 화면을 가리지 않게, API 확인 패널을 연 동안에만 버튼을 보여 줍니다. */}
+      {QueryDevtools && labOpen && (
         <Suspense fallback={null}>
           <QueryDevtools buttonPosition="bottom-left" />
         </Suspense>

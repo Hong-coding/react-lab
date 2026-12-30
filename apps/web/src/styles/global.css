@@ -120,6 +120,8 @@ code {
   text-decoration: none;
   color: var(--text);
   cursor: pointer;
+  /* 좁은 표 안에서 "빼/기"처럼 낱말 가운데가 끊기지 않게 합니다. */
+  word-break: keep-all;
 }
 
 .btn:hover:not(:disabled) {
@@ -179,6 +181,10 @@ code {
 
 .num {
   font-variant-numeric: tabular-nums;
+}
+
+td.num {
+  white-space: nowrap;
 }
 
 .field {

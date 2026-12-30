@@ -8,7 +8,8 @@ interface Props {
   children: ReactNode;
 }
 
-const FOCUSABLE = 'a[href],button:not(:disabled),input:not(:disabled),select,textarea,[tabindex="0"]';
+const FOCUSABLE =
+  'a[href],button:not(:disabled),input:not(:disabled),select,textarea,[tabindex="0"]';
 
 /**
  * 부모의 overflow: hidden이나 z-index에 갇히지 않도록 body 바로 아래에 그립니다(포털).

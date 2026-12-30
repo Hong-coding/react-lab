@@ -23,8 +23,8 @@ export function HomePage() {
       <section className={styles.hero}>
         <h1>화면에서 보고, 코드에서 읽고, 고쳐 봅니다</h1>
         <p>
-          한빛 카페는 화면부터 데이터베이스까지 실제로 움직이는 주문 서비스입니다. 이 서비스의 코드가
-          그대로 React 교재입니다.
+          한빛 카페는 화면부터 데이터베이스까지 실제로 움직이는 주문 서비스입니다. 이 서비스의
+          코드가 그대로 React 교재입니다.
         </p>
       </section>
       <div className={styles.paths}>
@@ -44,7 +44,9 @@ export function HomePage() {
           <li>
             오른쪽 아래 <strong>API 확인</strong> 버튼을 눌러 패널을 열어 둡니다.
           </li>
-          <li>상품 화면에서 검색해 봅니다. 요청이 언제 몇 번 가는지, 주소가 어떻게 바뀌는지 보입니다.</li>
+          <li>
+            상품 화면에서 검색해 봅니다. 요청이 언제 몇 번 가는지, 주소가 어떻게 바뀌는지 보입니다.
+          </li>
           <li>
             패널에서 지연을 1000ms로 바꾸고 다시 검색합니다. 이전 목록이 흐려진 채 남아 있는 이유는{' '}
             <Link to="/learn/query-basics">TanStack Query 기초</Link>에서 설명합니다.

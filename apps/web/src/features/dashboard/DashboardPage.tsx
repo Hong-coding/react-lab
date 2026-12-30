@@ -1,9 +1,5 @@
 import { dashboardQuerySchema, type DashboardSummary } from '@react-lab/shared';
-import {
-  queryOptions,
-  useQueryErrorResetBoundary,
-  useSuspenseQuery,
-} from '@tanstack/react-query';
+import { queryOptions, useQueryErrorResetBoundary, useSuspenseQuery } from '@tanstack/react-query';
 import { Suspense, useTransition } from 'react';
 import { useSearchParams } from 'react-router';
 import { api } from '@/shared/api/client';

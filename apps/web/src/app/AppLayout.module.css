@@ -117,8 +117,17 @@
     overflow-x: auto;
   }
 
+  .nav a {
+    padding: 6px 8px;
+  }
+
   .tools {
     margin-left: auto;
+  }
+
+  /* 좁은 화면에서는 이름을 숨겨 머리말을 두 줄로 줄입니다. */
+  .tools :global(.user-name) {
+    display: none;
   }
 
   .main {

@@ -17,7 +17,7 @@
     "dev:web": "npm run dev -w @react-lab/web",
     "build": "npm run build -w @react-lab/web && npm run build -w @react-lab/api",
     "start": "npm run start -w @react-lab/api",
-    "typecheck": "npm run typecheck --workspaces --if-present",
+    "typecheck": "tsc -p . && npm run typecheck --workspaces --if-present",
     "lint": "eslint . && prettier --check .",
     "format": "prettier --write .",
     "test": "npm run test --workspaces --if-present",

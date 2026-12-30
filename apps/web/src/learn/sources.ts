@@ -1,25 +1,30 @@
 type Loader = () => Promise<string>;
 
-const raw = { query: '?raw', import: 'default' } as const;
-
 /**
  * 소스를 문서에 베껴 두지 않고 실제 파일을 그대로 읽어 옵니다. 그래서 코드를 고치면
  * 학습 화면의 코드도 함께 바뀌고, 둘이 어긋날 수 없습니다. 파일은 펼칠 때 하나씩 내려받습니다.
+ * 옵션이 되풀이되는 것은 Vite가 실행 전에 글자 그대로 읽어 바꾸는 문법이라 변수로 뺄 수 없어서입니다.
  */
-const learn = import.meta.glob<string>('./{topics,ui}/**/*.{ts,tsx,css}', raw);
+const learn = import.meta.glob<string>(['./*.{ts,tsx}', './{topics,ui}/**/*.{ts,tsx,css}'], {
+  query: '?raw',
+  import: 'default',
+});
 const web = import.meta.glob<string>(
   ['../{app,features,shared,devtools,styles}/**/*.{ts,tsx,css}', '../main.tsx'],
-  raw,
+  { query: '?raw', import: 'default' },
 );
-const webRoot = import.meta.glob<string>(['../../test/**/*.{ts,tsx}', '../../vite.config.ts'], raw);
+const webRoot = import.meta.glob<string>(['../../test/**/*.{ts,tsx}', '../../vite.config.ts'], {
+  query: '?raw',
+  import: 'default',
+});
 const api = import.meta.glob<string>(
   // 연습용 비밀번호가 든 파일은 화면으로 내보내지 않습니다.
-  ['../../../api/src/**/*.ts', '!../../../api/src/db/seed-accounts.ts'],
-  raw,
+  ['../../../api/{src,test}/**/*.ts', '!../../../api/src/db/seed-accounts.ts'],
+  { query: '?raw', import: 'default' },
 );
 const outside = import.meta.glob<string>(
   ['../../../../packages/shared/src/*.ts', '../../../../e2e/*.ts'],
-  raw,
+  { query: '?raw', import: 'default' },
 );
 
 const files = new Map<string, Loader>();

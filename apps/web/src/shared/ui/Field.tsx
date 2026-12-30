@@ -14,7 +14,10 @@ interface Props {
   children: (control: ControlProps) => ReactNode;
 }
 
-/** 라벨·도움말·오류를 입력과 id로 잇습니다. 이어져 있어야 화면 낭독기가 함께 읽어 줍니다. */
+/**
+ * 라벨·도움말·오류를 입력과 id로 잇습니다. 이어져 있어야 화면 낭독기가 함께 읽어 줍니다.
+ * 오류에는 role="alert"도 붙여, 초점이 다른 곳에 있어도 새로 생긴 순간 알립니다.
+ */
 export function Field({ label, error, hint, children }: Props) {
   const id = useId();
   const noteId = `${id}-note`;
@@ -28,7 +31,11 @@ export function Field({ label, error, hint, children }: Props) {
         'aria-describedby': note ? noteId : undefined,
       })}
       {note && (
-        <small id={noteId} className={error ? 'field-error' : undefined}>
+        <small
+          id={noteId}
+          className={error ? 'field-error' : undefined}
+          role={error ? 'alert' : undefined}
+        >
           {note}
         </small>
       )}

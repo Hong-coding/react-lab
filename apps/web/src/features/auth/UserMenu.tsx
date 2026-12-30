@@ -18,7 +18,7 @@ export function UserMenu() {
   }
   return (
     <>
-      <span className="soft" style={{ whiteSpace: 'nowrap' }}>
+      <span className="soft user-name" style={{ whiteSpace: 'nowrap' }}>
         {user.name} · {ROLE_LABEL[user.role]}
       </span>
       <button

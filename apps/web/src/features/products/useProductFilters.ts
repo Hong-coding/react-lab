@@ -11,10 +11,7 @@ const DEFAULTS = productListQuerySchema.parse({});
 export function useProductFilters() {
   const [params, setParams] = useSearchParams();
   // 서버와 같은 스키마로 읽으므로 ?page=abc 같은 주소도 기본값으로 바뀝니다.
-  const filters = useMemo(
-    () => productListQuerySchema.parse(Object.fromEntries(params)),
-    [params],
-  );
+  const filters = useMemo(() => productListQuerySchema.parse(Object.fromEntries(params)), [params]);
 
   const change = (patch: Partial<ProductListQuery>, options?: { replace?: boolean }) => {
     // 조건이 바뀌면 1쪽으로 돌아갑니다. 5쪽을 보다 검색하면 결과가 1쪽뿐일 수 있습니다.

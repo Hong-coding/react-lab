@@ -89,7 +89,12 @@ export function ProductForm({ product }: { product?: Product }) {
   const conflicted = save.error instanceof ApiError && save.error.code === 'CONFLICT';
 
   return (
-    <form className="card stack" style={{ maxWidth: 620 }} onSubmit={(event) => void handleSubmit(onValid)(event)} noValidate>
+    <form
+      className="card stack"
+      style={{ maxWidth: 620 }}
+      onSubmit={(event) => void handleSubmit(onValid)(event)}
+      noValidate
+    >
       <Field label="이름" error={errors.name?.message}>
         {(c) => <input {...c} type="text" {...register('name')} />}
       </Field>

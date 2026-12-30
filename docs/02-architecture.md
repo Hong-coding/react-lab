@@ -86,31 +86,31 @@ sequenceDiagram
 
 오류 응답은 항상 같은 모양입니다: `{ "error": { "code": "...", "message": "...", "fields": { "name": "..." } } }`. 모양이 하나라서 화면의 오류 처리도 한 곳에서 끝납니다.
 
-| 메서드       | 주소                      | 권한              | 설명                                                 |
-| ------------ | ------------------------- | ----------------- | ---------------------------------------------------- |
-| GET          | `/api/health`             | 없음              | 서버가 살아 있는지 확인                              |
-| POST         | `/api/auth/login`         | 없음              | 로그인. 토큰은 httpOnly 쿠키로 내려감                |
-| POST         | `/api/auth/refresh`       | 갱신 쿠키         | 접근 토큰 다시 받기                                  |
-| POST         | `/api/auth/logout`        | 없음              | 세션 삭제                                            |
-| GET | `/api/auth/me` | 없음 | 내 정보. 로그인한 적이 없으면 `null`, 토큰이 만료됐으면 401 |
-| GET          | `/api/categories`         | 없음              | 분류 목록                                            |
-| GET          | `/api/products`           | 없음              | 목록. `q, category, sort, available, page, pageSize` |
-| GET          | `/api/products/:id`       | 없음              | 상세                                                 |
-| POST         | `/api/products`           | 관리자            | 등록                                                 |
-| PUT          | `/api/products/:id`       | 관리자            | 수정. `version`이 다르면 409                         |
-| DELETE       | `/api/products/:id`       | 관리자            | 삭제(숨김 처리)                                      |
-| PUT / DELETE | `/api/products/:id/like`  | 로그인            | 즐겨찾기 켜기·끄기                                   |
-| POST         | `/api/uploads/images`     | 관리자            | 이미지 올리기(PNG·JPEG·WebP, 2MB)                    |
-| GET          | `/api/orders`             | 로그인            | 목록. `status, cursor, limit`                        |
-| POST         | `/api/orders`             | 로그인            | 주문하기. `clientRequestId`로 중복 방지              |
-| GET          | `/api/orders/:id`         | 로그인            | 상세와 상태 이력                                     |
-| PATCH        | `/api/orders/:id/status`  | 로그인            | 상태 변경                                            |
-| GET          | `/api/orders/stream`      | 로그인            | 실시간 알림(SSE)                                     |
-| GET          | `/api/dashboard/summary`  | 관리자            | 집계. `days`                                         |
-| GET·POST     | `/api/lab/memos`          | 없음              | 학습 화면 실습용 메모                                |
-| PATCH·DELETE | `/api/lab/memos/:id`      | 없음              | 〃                                                   |
-| POST         | `/api/dev/expire-access`  | 로그인, 개발 모드 | 접근 토큰을 지금 만료시킴                            |
-| POST         | `/api/dev/simulate-order` | 로그인, 개발 모드 | 다른 단말에서 주문이 들어온 것처럼 만듦              |
+| 메서드       | 주소                      | 권한              | 설명                                                        |
+| ------------ | ------------------------- | ----------------- | ----------------------------------------------------------- |
+| GET          | `/api/health`             | 없음              | 서버가 살아 있는지 확인                                     |
+| POST         | `/api/auth/login`         | 없음              | 로그인. 토큰은 httpOnly 쿠키로 내려감                       |
+| POST         | `/api/auth/refresh`       | 갱신 쿠키         | 접근 토큰 다시 받기                                         |
+| POST         | `/api/auth/logout`        | 없음              | 세션 삭제                                                   |
+| GET          | `/api/auth/me`            | 없음              | 내 정보. 로그인한 적이 없으면 `null`, 토큰이 만료됐으면 401 |
+| GET          | `/api/categories`         | 없음              | 분류 목록                                                   |
+| GET          | `/api/products`           | 없음              | 목록. `q, category, sort, available, page, pageSize`        |
+| GET          | `/api/products/:id`       | 없음              | 상세                                                        |
+| POST         | `/api/products`           | 관리자            | 등록                                                        |
+| PUT          | `/api/products/:id`       | 관리자            | 수정. `version`이 다르면 409                                |
+| DELETE       | `/api/products/:id`       | 관리자            | 삭제(숨김 처리)                                             |
+| PUT / DELETE | `/api/products/:id/like`  | 로그인            | 즐겨찾기 켜기·끄기                                          |
+| POST         | `/api/uploads/images`     | 관리자            | 이미지 올리기(PNG·JPEG·WebP, 2MB)                           |
+| GET          | `/api/orders`             | 로그인            | 목록. `status, cursor, limit`                               |
+| POST         | `/api/orders`             | 로그인            | 주문하기. `clientRequestId`로 중복 방지                     |
+| GET          | `/api/orders/:id`         | 로그인            | 상세와 상태 이력                                            |
+| PATCH        | `/api/orders/:id/status`  | 로그인            | 상태 변경                                                   |
+| GET          | `/api/orders/stream`      | 로그인            | 실시간 알림(SSE)                                            |
+| GET          | `/api/dashboard/summary`  | 관리자            | 집계. `days`                                                |
+| GET·POST     | `/api/lab/memos`          | 없음              | 학습 화면 실습용 메모                                       |
+| PATCH·DELETE | `/api/lab/memos/:id`      | 없음              | 〃                                                          |
+| POST         | `/api/dev/expire-access`  | 로그인, 개발 모드 | 접근 토큰을 지금 만료시킴                                   |
+| POST         | `/api/dev/simulate-order` | 로그인, 개발 모드 | 다른 단말에서 주문이 들어온 것처럼 만듦                     |
 
 개발 모드에서는 요청 헤더 `X-Lab-Delay`(밀리초)와 `X-Lab-Fail-Rate`(0~1)로 지연과 오류를 일으킬 수 있습니다. 서버 전체 설정이 아니라 **요청마다 붙는 헤더**라서, 내 탭에서 켠 오류가 다른 탭에 번지지 않습니다.
 

@@ -55,8 +55,8 @@ export function LoginPage() {
         {login.isPending ? '로그인하는 중' : '로그인'}
       </button>
       <small className="soft">
-        연습용 계정은 <code>apps/api/src/db/seed-accounts.ts</code>에 있습니다. 직원과 관리자로 번갈아
-        로그인해 보세요.
+        연습용 계정은 <code>apps/api/src/db/seed-accounts.ts</code>에 있습니다. 직원과 관리자로
+        번갈아 로그인해 보세요.
       </small>
     </form>
   );

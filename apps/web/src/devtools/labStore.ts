@@ -49,7 +49,11 @@ export function installApiObserver(): void {
       const id = nextId++;
       const startedAt = performance.now();
       const log: ApiLog = { id, method, url, startedAt: Date.now() };
-      useLabStore.setState((s) => ({ logs: [log, ...s.logs].slice(0, MAX_LOGS) }));
+      // useSuspenseQuery는 그리는 도중에 요청을 시작합니다. 그때 바로 state를 바꾸면 React가
+      // "그리는 중에 다른 컴포넌트를 바꿨다"고 경고하므로, 그리기가 끝난 직후로 미룹니다.
+      queueMicrotask(() =>
+        useLabStore.setState((s) => ({ logs: [log, ...s.logs].slice(0, MAX_LOGS) })),
+      );
       return (end) => {
         const ms = Math.round(performance.now() - startedAt);
         const done = { ...end, body: end.body.slice(0, MAX_BODY), ms };

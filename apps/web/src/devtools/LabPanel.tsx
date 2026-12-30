@@ -113,7 +113,8 @@ function countSame(logs: ApiLog[], log: ApiLog): number {
 
 function LogRow({ log, count }: { log: ApiLog; count: number }) {
   const status = log.end?.status;
-  const tone = status === undefined ? 'wait' : typeof status === 'number' && status < 400 ? 'ok' : 'bad';
+  const tone =
+    status === undefined ? 'wait' : typeof status === 'number' && status < 400 ? 'ok' : 'bad';
   return (
     <li>
       <details>

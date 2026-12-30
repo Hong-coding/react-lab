@@ -22,8 +22,11 @@ const topic: Topic = {
   ],
   appFiles: [
     ['apps/web/vite.config.ts', '개발 서버, 프록시, 빌드 설정'],
-    ['apps/api/src/config.ts', '서버의 환경 변수를 한 곳에서 읽습니다'],
-    ['apps/api/src/app.ts', '빌드한 화면을 함께 내보내고 새로고침을 처리합니다'],
+    ['apps/api/src/main/resources/application.yml', '서버의 환경 변수를 한 곳에서 읽습니다'],
+    [
+      'apps/api/src/main/java/lab/cafe/config/WebConfig.java',
+      '빌드한 화면을 함께 내보내고 새로고침을 처리합니다',
+    ],
   ],
 };
 export default topic;

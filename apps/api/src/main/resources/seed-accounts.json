@@ -1,0 +1,4 @@
+[
+  { "email": "admin@hanbit.test", "name": "김관리", "role": "ADMIN", "password": "admin-lab-1234" },
+  { "email": "staff@hanbit.test", "name": "이직원", "role": "STAFF", "password": "staff-lab-1234" }
+]

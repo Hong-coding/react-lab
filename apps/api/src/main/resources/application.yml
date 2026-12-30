@@ -1,0 +1,72 @@
+# 여기 적힌 값은 운영에 써도 안전한 쪽입니다. 개발할 때만 필요한 것은 application-dev.yml에 있습니다.
+spring:
+  application:
+    name: react-lab-api
+  config:
+    # npm 명령 없이 IDE에서 실행해도 저장소 맨 위의 .env를 읽습니다. 없어도 됩니다.
+    import: 'optional:file:../../.env[.properties]'
+  main:
+    banner-mode: 'off'
+  datasource:
+    # MODE=PostgreSQL: 나중에 PostgreSQL로 옮겨도 같은 SQL이 돌도록 문법을 맞춥니다.
+    url: jdbc:h2:file:${DATA_DIR:./data}/lab;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DEFAULT_NULL_ORDERING=HIGH
+    username: sa
+    password: ''
+  servlet:
+    multipart:
+      max-file-size: 2MB
+      max-request-size: 3MB
+  jackson:
+    deserialization:
+      # 가격 3.5를 말없이 3으로 자르지 않고 오류로 돌려줍니다.
+      accept-float-as-int: false
+  web:
+    resources:
+      add-mappings: false
+
+server:
+  port: ${API_PORT:4190}
+  # 이 PC에서만 들어올 수 있게 합니다. 같은 네트워크의 다른 PC에는 열리지 않습니다.
+  address: ${HOST:127.0.0.1}
+  # 앞에 Nginx가 있으면 X-Forwarded-* 헤더로 원래 주소와 https 여부를 알아냅니다.
+  forward-headers-strategy: native
+  # 계속 열려 있는 SSE 연결을 기다리느라 종료가 늦어지지 않게 합니다.
+  shutdown: immediate
+  tomcat:
+    # 너무 큰 파일도 끝까지 받아 버린 뒤 답합니다. 중간에 끊으면 화면은 이유를 알 수 없습니다.
+    max-swallow-size: 20MB
+
+mybatis:
+  mapper-locations: classpath:mapper/*.xml
+  type-handlers-package: lab.cafe.common
+  configuration:
+    map-underscore-to-camel-case: true
+    # record는 setter가 없어 생성자로 채웁니다. 순서가 아니라 이름으로 짝을 맞추게 합니다.
+    arg-name-based-constructor-auto-mapping: true
+
+# API 명세 화면은 개발 모드에서만 엽니다.
+springdoc:
+  api-docs:
+    enabled: false
+  swagger-ui:
+    enabled: false
+
+logging:
+  level:
+    root: warn
+    lab.cafe: info
+    # "이 H2 버전은 아직 확인하지 않았다"는 알림입니다. 우리 테스트가 매번 확인하므로 숨깁니다.
+    org.flywaydb: error
+  pattern:
+    console: '%clr(%d{HH:mm:ss}){faint} %clr(%-5level) %msg%n%wEx'
+
+lab:
+  data-dir: ${DATA_DIR:./data}
+  web-dist: ../web/dist
+  web-origins: ${WEB_ORIGINS:}
+  access-ttl: ${ACCESS_TOKEN_TTL_SECONDS:900}s
+  refresh-ttl: 14d
+  # 연습용 계정과 상품을 넣습니다. 진짜 서비스로 쓸 때는 DB를 만들기 전에 false로 바꿉니다.
+  sample-data: ${SAMPLE_DATA:true}
+  secure-cookie: ${COOKIE_SECURE:false}
+  exit-with-parent: false

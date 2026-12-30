@@ -1,19 +1,28 @@
 # React Lab — 돌아가는 서비스로 배우는 React
 
-카페 주문 서비스 **한빛 카페**(가상)와, 그 코드를 교재로 쓰는 **학습 화면**이 한 저장소에 들어 있습니다. 화면에서 누른 버튼이 API를 거쳐 데이터베이스에 저장되는 과정까지 모두 실제로 움직입니다. 가짜 응답을 쓰는 화면은 없습니다.
+카페 주문 서비스 **한빛 카페**(가상)와, 그 코드를 교재로 쓰는 **학습 화면**이 한 저장소에 들어 있습니다. 화면에서 누른 버튼이 Spring Boot API를 거쳐 데이터베이스에 저장되는 과정까지 모두 실제로 움직입니다. 가짜 응답을 쓰는 화면은 없습니다.
 
 ## 실행
 
-Node.js 22.13 이상이 필요합니다. 데이터베이스는 따로 설치하지 않습니다.
+두 가지가 필요합니다. 데이터베이스와 Maven은 따로 설치하지 않습니다.
+
+- **Node.js 22.13 이상**
+- **JDK 21** — 예: [Temurin 21](https://adoptium.net). `java -version`에 21이 나오면 됩니다.
+
+다른 버전의 Java를 이미 쓰고 있다면 그대로 두고, 저장소 맨 위에 `.env.local` 파일을 만들어 JDK 21의 위치만 적습니다. 이 프로젝트를 실행할 때만 쓰이고 커밋되지 않습니다.
+
+```properties
+JAVA_HOME=C:\Program Files\Eclipse Adoptium\jdk-21
+```
 
 ```bash
 npm install
 npm run dev
 ```
 
-브라우저에서 <http://localhost:5190>을 엽니다. 처음 켤 때 데이터베이스와 예시 데이터(상품 36개, 최근 30일 주문)가 자동으로 만들어집니다.
+브라우저에서 <http://localhost:5190>을 엽니다. 처음 한 번은 Java 라이브러리를 내려받느라 몇 분 걸릴 수 있습니다. 이때 데이터베이스와 예시 데이터(상품 36개, 최근 30일 주문)가 자동으로 만들어집니다.
 
-연습용 계정은 [`apps/api/src/db/seed-accounts.ts`](apps/api/src/db/seed-accounts.ts)에 있습니다. 관리자와 직원 두 가지이고, 보이는 메뉴가 다릅니다.
+연습용 계정은 [`apps/api/src/main/resources/seed-accounts.json`](apps/api/src/main/resources/seed-accounts.json)에 있습니다. 관리자와 직원 두 가지이고, 보이는 메뉴가 다릅니다.
 
 ## 어디서부터 볼까요
 
@@ -44,31 +53,38 @@ npm run dev
 
 지연·오류·토큰 만료·주문 만들기는 개발 모드에서만 됩니다.
 
+개발 모드에서는 서버 쪽도 들여다볼 수 있습니다.
+
+- 터미널의 `[api]` 줄에 방금 실행된 **SQL**이 나옵니다.
+- <http://localhost:4190/swagger-ui.html>에서 API 명세를 보고 직접 불러 볼 수 있습니다.
+- Java 파일을 저장하면 다시 컴파일해 서버를 새로 켭니다. 몇 초 걸립니다.
+
 ## 명령
 
 | 명령                                 | 하는 일                                                                                           |
 | ------------------------------------ | ------------------------------------------------------------------------------------------------- |
 | `npm run dev`                        | API(4190)와 화면(5190)을 함께 켭니다                                                              |
-| `npm test`                           | API 통합 테스트와 화면 테스트                                                                     |
+| `npm test`                           | API(JUnit)·타입 약속·화면 테스트                                                                  |
 | `npm run test:e2e`                   | 실제 브라우저로 주문 흐름과 모든 학습 화면을 확인합니다. PC에 설치된 Chrome을 쓰고 몇 분 걸립니다 |
 | `npm run typecheck` / `npm run lint` | 타입 검사 / 코드 규칙과 서식 검사                                                                 |
 | `npm run build` → `npm start`        | 배포용으로 만들어 <http://localhost:4190>에서 실행합니다                                          |
+| `npm run api:types`                  | Java 쪽 요청·응답을 바꾼 뒤 실행합니다. API 명세와 TypeScript 타입을 다시 만듭니다                |
 | `npm run db:reset`                   | 예시 데이터를 처음 상태로 되돌립니다. 개발 서버를 끄고 실행합니다                                 |
 
 Chrome이 없다면 `E2E_BROWSER` 환경 변수를 `msedge`로 바꾸거나, `npx playwright install chromium`을 실행한 뒤 `chromium`으로 바꿉니다.
 
 ## 기술과 고른 이유
 
-| 자리      | 쓴 것                                     | 이유                                                                                                                          |
-| --------- | ----------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
-| 화면      | React 19, TypeScript, Vite                | 현재 표준에 가까운 조합입니다                                                                                                 |
-| 라우팅    | React Router **7**                        | 실무에서 만날 가능성이 큰 버전입니다. 8도 나와 있어 옮길 때는 [공식 문서](https://reactrouter.com)의 업그레이드 안내를 보세요 |
-| 서버 상태 | TanStack Query                            | 캐시·중복 제거·재시도를 직접 만들지 않습니다                                                                                  |
-| 화면 상태 | zustand                                   | 코드가 가장 적습니다. Redux Toolkit은 비교용으로 `state-compare` 주제에만 씁니다                                              |
-| 폼        | React Hook Form + zod                     | 검증 규칙을 서버와 함께 씁니다                                                                                                |
-| API       | Express 5                                 | 코드가 짧아 화면 공부에 방해가 되지 않습니다                                                                                  |
-| DB        | SQLite(`node:sqlite`)                     | Node에 들어 있어 설치할 것이 없습니다. 아직 실험 기능 표시가 붙어 있어 경고를 끄고 실행합니다                                 |
-| 테스트    | Vitest, React Testing Library, Playwright | 화면·API·전체 흐름을 나눠 확인합니다                                                                                          |
+| 자리      | 쓴 것                                              | 이유                                                                                                                          |
+| --------- | -------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| 화면      | React 19, TypeScript, Vite                         | 현재 표준에 가까운 조합입니다                                                                                                 |
+| 라우팅    | React Router **7**                                 | 실무에서 만날 가능성이 큰 버전입니다. 8도 나와 있어 옮길 때는 [공식 문서](https://reactrouter.com)의 업그레이드 안내를 보세요 |
+| 서버 상태 | TanStack Query                                     | 캐시·중복 제거·재시도를 직접 만들지 않습니다                                                                                  |
+| 화면 상태 | zustand                                            | 코드가 가장 적습니다. Redux Toolkit은 비교용으로 `state-compare` 주제에만 씁니다                                              |
+| 폼        | React Hook Form + zod                              | 입력하는 동안 바로 알려 줍니다. 서버는 Bean Validation으로 다시 검사합니다                                                    |
+| API       | Spring Boot 4, Java 21, MyBatis                    | SQL이 그대로 보여 화면에서 DB까지 따라가기 쉽습니다                                                                           |
+| DB        | H2(파일) + Flyway                                  | 설치할 것이 없습니다. PostgreSQL로 바꾸는 방법은 [여기](docs/06-build-deploy.md#postgresql로-바꾸기)에 있습니다               |
+| 테스트    | JUnit 5, Vitest, React Testing Library, Playwright | 화면·API·전체 흐름을 나눠 확인합니다                                                                                          |
 
 `npm install` 때 ESLint 9가 더는 지원되지 않는다는 경고가 나옵니다. 접근성 규칙(`eslint-plugin-jsx-a11y`)이 아직 ESLint 10을 지원하지 않아 9에 머문 것입니다. 실행에는 영향이 없습니다.
 
@@ -77,10 +93,11 @@ Chrome이 없다면 `E2E_BROWSER` 환경 변수를 `msedge`로 바꾸거나, `np
 - **서버 렌더링**(Next.js, React Router의 framework 모드)과 **서버 컴포넌트**
 - `useLayoutEffect`, `useImperativeHandle`처럼 드물게 쓰는 훅
 - 다국어 처리, 애니메이션 라이브러리, React Native
-- 여러 서버로 나눠 운영하는 방법. SQLite와 메모리 알림은 서버 한 대를 전제로 합니다.
+- 여러 서버로 나눠 운영하는 방법. H2 파일과 메모리 알림은 서버 한 대를 전제로 합니다.
 
 ## 문제가 생기면
 
+- **"JDK 21이 필요합니다"**: 위의 [실행](#실행)에서 `.env.local`을 만드는 부분을 봅니다.
 - **5190 포트를 쓰고 있다는 오류**: 다른 터미널에 켜 둔 `npm run dev`가 있는지 봅니다.
 - **4190 포트를 쓰고 있다는 오류**: `.env.example`을 `.env`로 복사하고 `API_PORT`를 바꿉니다. 화면 쪽 연결도 따라 바뀝니다.
 - **화면은 뜨는데 "서버에 연결하지 못했습니다"**: 터미널에서 `[api]`로 시작하는 줄의 오류를 확인합니다.

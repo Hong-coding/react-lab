@@ -39,5 +39,5 @@ export function SourceView({
 function Source({ path }: { path: string }) {
   // use()는 Promise가 끝날 때까지 이 컴포넌트를 멈춥니다. 그동안 위의 Suspense가 로딩을 그립니다.
   const code = use(loadSource(path));
-  return <Code code={code} language={path.endsWith('.css') ? 'css' : 'tsx'} />;
+  return <Code code={code} language={path.split('.').at(-1)} />;
 }

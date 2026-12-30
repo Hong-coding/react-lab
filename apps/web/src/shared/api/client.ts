@@ -40,7 +40,7 @@ export function configureApi(next: ApiObserver): void {
 
 /**
  * 모든 요청이 지나는 한 곳입니다. JSON 변환, 오류 모양 통일, 토큰 갱신을 여기서만 합니다.
- * 응답이 정말 T인지는 검사하지 않습니다. 서버와 같은 타입 파일을 쓴다는 약속에 기댄 것입니다.
+ * 응답이 정말 T인지는 검사하지 않습니다. 타입을 서버의 명세에서 만들었다는 약속에 기댄 것입니다.
  */
 export async function api<T>(path: string, options: RequestOptions = {}): Promise<T> {
   let response = await send(path, options);

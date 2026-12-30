@@ -7,7 +7,7 @@ import globals from 'globals';
 import tseslint from 'typescript-eslint';
 
 export default defineConfig([
-  globalIgnores(['**/dist', 'apps/api/data', 'test-results', 'playwright-report', '.e2e']),
+  globalIgnores(['**/dist', 'apps/api/target', 'test-results', 'playwright-report', '.e2e']),
   js.configs.recommended,
   tseslint.configs.recommended,
   {
@@ -18,7 +18,10 @@ export default defineConfig([
       eqeqeq: 'error',
     },
   },
-  { files: ['apps/api/**', '*.js', '*.ts', 'e2e/**'], languageOptions: { globals: globals.node } },
+  {
+    files: ['scripts/**', 'packages/**/*.mjs', '*.js', '*.ts', 'e2e/**'],
+    languageOptions: { globals: globals.node },
+  },
   {
     files: ['apps/web/src/**/*.{ts,tsx}'],
     extends: [reactHooks.configs.flat.recommended, jsxA11y.flatConfigs.recommended],

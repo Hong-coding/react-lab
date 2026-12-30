@@ -70,6 +70,20 @@ function TopicView() {
         ))}
       </section>
 
+      {topic.flow && (
+        <section>
+          <h2>화면에서 DB까지 따라가기</h2>
+          <p>{topic.flow.title}</p>
+          <ol className="stack" style={{ gap: 8, margin: 0, paddingLeft: 24 }}>
+            {topic.flow.files.map(([path, note]) => (
+              <li key={path}>
+                <SourceView path={path} note={note} />
+              </li>
+            ))}
+          </ol>
+        </section>
+      )}
+
       <section>
         <h2>서비스 코드에서 찾기</h2>
         <p>한빛 카페에서 이 개념이 실제로 쓰인 파일입니다.</p>

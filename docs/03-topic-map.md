@@ -20,7 +20,7 @@
 | useEffect | `/learn/use-effect` | [use-effect](../apps/web/src/learn/topics/use-effect) | [`useOrderStream.ts`](../apps/web/src/features/orders/useOrderStream.ts)<br>[`ThemeProvider.tsx`](../apps/web/src/features/theme/ThemeProvider.tsx) |
 | useEffect가 필요 없을 때 | `/learn/no-effect` | [no-effect](../apps/web/src/learn/topics/no-effect) | [`SearchBox.tsx`](../apps/web/src/features/products/SearchBox.tsx)<br>[`ProductFormPage.tsx`](../apps/web/src/features/products/ProductFormPage.tsx) |
 | useRef | `/learn/use-ref` | [use-ref](../apps/web/src/learn/topics/use-ref) | [`Modal.tsx`](../apps/web/src/shared/ui/Modal.tsx)<br>[`useInView.ts`](../apps/web/src/shared/hooks/useInView.ts)<br>[`RenderBadge.tsx`](../apps/web/src/devtools/RenderBadge.tsx) |
-| useReducer | `/learn/use-reducer` | [use-reducer](../apps/web/src/learn/topics/use-reducer) | [`order.ts`](../packages/shared/src/order.ts)<br>[`OrderDetailPage.tsx`](../apps/web/src/features/orders/OrderDetailPage.tsx) |
+| useReducer | `/learn/use-reducer` | [use-reducer](../apps/web/src/learn/topics/use-reducer) | [`OrderStatus.java`](../apps/api/src/main/java/lab/cafe/order/OrderStatus.java)<br>[`OrderDetailPage.tsx`](../apps/web/src/features/orders/OrderDetailPage.tsx) |
 | useContext | `/learn/use-context` | [use-context](../apps/web/src/learn/topics/use-context) | [`themeContext.ts`](../apps/web/src/features/theme/themeContext.ts)<br>[`ThemeProvider.tsx`](../apps/web/src/features/theme/ThemeProvider.tsx) |
 | memo·useMemo·useCallback | `/learn/memo-callback` | [memo-callback](../apps/web/src/learn/topics/memo-callback) | [`ProductListPage.tsx`](../apps/web/src/features/products/ProductListPage.tsx)<br>[`useProductFilters.ts`](../apps/web/src/features/products/useProductFilters.ts) |
 | useId | `/learn/use-id` | [use-id](../apps/web/src/learn/topics/use-id) | [`Field.tsx`](../apps/web/src/shared/ui/Field.tsx)<br>[`Modal.tsx`](../apps/web/src/shared/ui/Modal.tsx) |
@@ -42,8 +42,8 @@
 | 주제 | 화면 | 예제 폴더 | 실제로 쓰인 파일 |
 |---|---|---|---|
 | 중첩 라우트와 레이아웃 | `/learn/nested-routes` | [nested-routes](../apps/web/src/learn/topics/nested-routes) | [`router.tsx`](../apps/web/src/app/router.tsx)<br>[`AppLayout.tsx`](../apps/web/src/app/AppLayout.tsx)<br>[`LearnLayout.tsx`](../apps/web/src/learn/LearnLayout.tsx) |
-| 동적 파라미터 | `/learn/route-params` | [route-params](../apps/web/src/learn/topics/route-params) | [`ProductDetailPage.tsx`](../apps/web/src/features/products/ProductDetailPage.tsx)<br>[`TopicPage.tsx`](../apps/web/src/learn/TopicPage.tsx)<br>[`orders.ts`](../apps/api/src/routes/orders.ts) |
-| 보호된 라우트 | `/learn/protected-routes` | [protected-routes](../apps/web/src/learn/topics/protected-routes) | [`RequireAuth.tsx`](../apps/web/src/features/auth/RequireAuth.tsx)<br>[`safeNext.ts`](../apps/web/src/features/auth/safeNext.ts)<br>[`auth.ts`](../apps/api/src/middleware/auth.ts) |
+| 동적 파라미터 | `/learn/route-params` | [route-params](../apps/web/src/learn/topics/route-params) | [`ProductDetailPage.tsx`](../apps/web/src/features/products/ProductDetailPage.tsx)<br>[`TopicPage.tsx`](../apps/web/src/learn/TopicPage.tsx)<br>[`OrderController.java`](../apps/api/src/main/java/lab/cafe/order/OrderController.java) |
+| 보호된 라우트 | `/learn/protected-routes` | [protected-routes](../apps/web/src/learn/topics/protected-routes) | [`RequireAuth.tsx`](../apps/web/src/features/auth/RequireAuth.tsx)<br>[`safeNext.ts`](../apps/web/src/features/auth/safeNext.ts)<br>[`SecurityConfig.java`](../apps/api/src/main/java/lab/cafe/config/SecurityConfig.java) |
 | lazy 로딩과 오류 화면 | `/learn/lazy-errors` | [lazy-errors](../apps/web/src/learn/topics/lazy-errors) | [`router.tsx`](../apps/web/src/app/router.tsx)<br>[`RouteErrorPage.tsx`](../apps/web/src/app/RouteErrorPage.tsx)<br>[`AppLayout.tsx`](../apps/web/src/app/AppLayout.tsx) |
 | loader·action 방식 | `/learn/loader-action` | [loader-action](../apps/web/src/learn/topics/loader-action) | [`TopicPage.tsx`](../apps/web/src/learn/TopicPage.tsx)<br>[`ProductListPage.tsx`](../apps/web/src/features/products/ProductListPage.tsx) |
 | 이동 전 확인 | `/learn/use-blocker` | [use-blocker](../apps/web/src/learn/topics/use-blocker) | [`ProductForm.tsx`](../apps/web/src/features/products/ProductForm.tsx) |
@@ -52,18 +52,18 @@
 
 | 주제 | 화면 | 예제 폴더 | 실제로 쓰인 파일 |
 |---|---|---|---|
-| fetch로 직접 만들기 | `/learn/fetch-basics` | [fetch-basics](../apps/web/src/learn/topics/fetch-basics) | [`client.ts`](../apps/web/src/shared/api/client.ts)<br>[`common.ts`](../packages/shared/src/common.ts) |
+| fetch로 직접 만들기 | `/learn/fetch-basics` | [fetch-basics](../apps/web/src/learn/topics/fetch-basics) | [`client.ts`](../apps/web/src/shared/api/client.ts)<br>[`ApiExceptionHandler.java`](../apps/api/src/main/java/lab/cafe/common/ApiExceptionHandler.java) |
 | TanStack Query 기초 | `/learn/query-basics` | [query-basics](../apps/web/src/learn/topics/query-basics) | [`productQueries.ts`](../apps/web/src/features/products/productQueries.ts)<br>[`queryClient.ts`](../apps/web/src/shared/api/queryClient.ts)<br>[`ProductListPage.tsx`](../apps/web/src/features/products/ProductListPage.tsx) |
-| 저장과 낙관적 업데이트 | `/learn/mutations` | [mutations](../apps/web/src/learn/topics/mutations) | [`productQueries.ts`](../apps/web/src/features/products/productQueries.ts)<br>[`orderQueries.ts`](../apps/web/src/features/orders/orderQueries.ts)<br>[`orderService.ts`](../apps/api/src/services/orderService.ts) |
-| 무한 스크롤 | `/learn/infinite-scroll` | [infinite-scroll](../apps/web/src/learn/topics/infinite-scroll) | [`OrderListPage.tsx`](../apps/web/src/features/orders/OrderListPage.tsx)<br>[`useInView.ts`](../apps/web/src/shared/hooks/useInView.ts)<br>[`orderRepository.ts`](../apps/api/src/repositories/orderRepository.ts) |
-| 로그인 유지와 토큰 갱신 | `/learn/token-refresh` | [token-refresh](../apps/web/src/learn/topics/token-refresh) | [`client.ts`](../apps/web/src/shared/api/client.ts)<br>[`authService.ts`](../apps/api/src/services/authService.ts)<br>[`auth.ts`](../apps/api/src/routes/auth.ts) |
-| 실시간 알림(SSE) | `/learn/realtime` | [realtime](../apps/web/src/learn/topics/realtime) | [`useOrderStream.ts`](../apps/web/src/features/orders/useOrderStream.ts)<br>[`OrderNotifier.tsx`](../apps/web/src/features/orders/OrderNotifier.tsx)<br>[`orders.ts`](../apps/api/src/routes/orders.ts) |
+| 저장과 낙관적 업데이트 | `/learn/mutations` | [mutations](../apps/web/src/learn/topics/mutations) | [`productQueries.ts`](../apps/web/src/features/products/productQueries.ts)<br>[`orderQueries.ts`](../apps/web/src/features/orders/orderQueries.ts) |
+| 무한 스크롤 | `/learn/infinite-scroll` | [infinite-scroll](../apps/web/src/learn/topics/infinite-scroll) | [`OrderListPage.tsx`](../apps/web/src/features/orders/OrderListPage.tsx)<br>[`useInView.ts`](../apps/web/src/shared/hooks/useInView.ts)<br>[`OrderService.java`](../apps/api/src/main/java/lab/cafe/order/OrderService.java) |
+| 로그인 유지와 토큰 갱신 | `/learn/token-refresh` | [token-refresh](../apps/web/src/learn/topics/token-refresh) | [`client.ts`](../apps/web/src/shared/api/client.ts)<br>[`AuthService.java`](../apps/api/src/main/java/lab/cafe/auth/AuthService.java)<br>[`TokenCookies.java`](../apps/api/src/main/java/lab/cafe/auth/TokenCookies.java) |
+| 실시간 알림(SSE) | `/learn/realtime` | [realtime](../apps/web/src/learn/topics/realtime) | [`useOrderStream.ts`](../apps/web/src/features/orders/useOrderStream.ts)<br>[`OrderNotifier.tsx`](../apps/web/src/features/orders/OrderNotifier.tsx)<br>[`OrderStream.java`](../apps/api/src/main/java/lab/cafe/order/OrderStream.java) |
 
 ## 폼과 화면 품질
 
 | 주제 | 화면 | 예제 폴더 | 실제로 쓰인 파일 |
 |---|---|---|---|
-| 폼과 검증 | `/learn/forms` | [forms](../apps/web/src/learn/topics/forms) | [`ProductForm.tsx`](../apps/web/src/features/products/ProductForm.tsx)<br>[`product.ts`](../packages/shared/src/product.ts)<br>[`validate.ts`](../apps/api/src/lib/validate.ts) |
+| 폼과 검증 | `/learn/forms` | [forms](../apps/web/src/learn/topics/forms) | [`ProductForm.tsx`](../apps/web/src/features/products/ProductForm.tsx)<br>[`product.ts`](../packages/shared/src/product.ts)<br>[`ProductInput.java`](../apps/api/src/main/java/lab/cafe/product/ProductInput.java)<br>[`contract.test.ts`](../packages/shared/test/contract.test.ts) |
 | Suspense와 Error Boundary | `/learn/suspense` | [suspense](../apps/web/src/learn/topics/suspense) | [`DashboardPage.tsx`](../apps/web/src/features/dashboard/DashboardPage.tsx)<br>[`ErrorBoundary.tsx`](../apps/web/src/shared/ui/ErrorBoundary.tsx)<br>[`SourceView.tsx`](../apps/web/src/learn/ui/SourceView.tsx) |
 | 포털과 모달 | `/learn/portal-modal` | [portal-modal](../apps/web/src/learn/topics/portal-modal) | [`Modal.tsx`](../apps/web/src/shared/ui/Modal.tsx)<br>[`Toaster.tsx`](../apps/web/src/shared/ui/Toaster.tsx) |
 | 접근성 | `/learn/accessibility` | [accessibility](../apps/web/src/learn/topics/accessibility) | [`Field.tsx`](../apps/web/src/shared/ui/Field.tsx)<br>[`AppLayout.tsx`](../apps/web/src/app/AppLayout.tsx)<br>[`LikeButton.tsx`](../apps/web/src/features/products/LikeButton.tsx) |
@@ -80,5 +80,5 @@
 
 | 주제 | 화면 | 예제 폴더 | 실제로 쓰인 파일 |
 |---|---|---|---|
-| 테스트 | `/learn/testing` | [testing](../apps/web/src/learn/topics/testing) | [`CupCounter.test.tsx`](../apps/web/test/CupCounter.test.tsx)<br>[`products.test.tsx`](../apps/web/test/products.test.tsx)<br>[`orders.test.ts`](../apps/api/test/orders.test.ts)<br>[`order-flow.spec.ts`](../e2e/order-flow.spec.ts) |
-| 빌드·환경 변수·배포 | `/learn/build-env` | [build-env](../apps/web/src/learn/topics/build-env) | [`vite.config.ts`](../apps/web/vite.config.ts)<br>[`config.ts`](../apps/api/src/config.ts)<br>[`app.ts`](../apps/api/src/app.ts) |
+| 테스트 | `/learn/testing` | [testing](../apps/web/src/learn/topics/testing) | [`CupCounter.test.tsx`](../apps/web/test/CupCounter.test.tsx)<br>[`products.test.tsx`](../apps/web/test/products.test.tsx)<br>[`OrderTest.java`](../apps/api/src/test/java/lab/cafe/OrderTest.java)<br>[`order-flow.spec.ts`](../e2e/order-flow.spec.ts) |
+| 빌드·환경 변수·배포 | `/learn/build-env` | [build-env](../apps/web/src/learn/topics/build-env) | [`vite.config.ts`](../apps/web/vite.config.ts)<br>[`application.yml`](../apps/api/src/main/resources/application.yml)<br>[`WebConfig.java`](../apps/api/src/main/java/lab/cafe/config/WebConfig.java) |

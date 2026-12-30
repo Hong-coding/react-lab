@@ -26,7 +26,10 @@ const topic: Topic = {
   appFiles: [
     ['apps/web/src/features/auth/RequireAuth.tsx', '실제 문지기. 세 가지 상태를 나눠 다룹니다'],
     ['apps/web/src/features/auth/safeNext.ts', '돌아갈 주소가 우리 사이트인지 확인합니다'],
-    ['apps/api/src/middleware/auth.ts', '진짜 검사는 서버의 requireRole입니다'],
+    [
+      'apps/api/src/main/java/lab/cafe/config/SecurityConfig.java',
+      '진짜 검사는 서버에 있는 이 표입니다',
+    ],
   ],
 };
 export default topic;

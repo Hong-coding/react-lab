@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="lab.cafe.memo.MemoMapper">
+
+  <select id="list" resultType="lab.cafe.memo.Memo">
+    SELECT id, text, done, created_at FROM memos ORDER BY id
+  </select>
+
+  <select id="find" resultType="lab.cafe.memo.Memo">
+    SELECT id, text, done, created_at FROM memos WHERE id = #{id}
+  </select>
+
+  <insert id="insert" useGeneratedKeys="true" keyProperty="id" keyColumn="id">
+    INSERT INTO memos (text, created_at) VALUES (#{text}, #{now})
+  </insert>
+
+  <!-- COALESCE(값, text)는 "값을 주면 바꾸고, null이면 그대로"라는 뜻입니다. -->
+  <update id="patch">
+    UPDATE memos
+    SET text = COALESCE(#{patch.text, jdbcType=VARCHAR}, text),
+        done = COALESCE(#{patch.done, jdbcType=BOOLEAN}, done)
+    WHERE id = #{id}
+  </update>
+
+  <delete id="remove">
+    DELETE FROM memos WHERE id = #{id}
+  </delete>
+
+  <!-- 로그인 없이 쓸 수 있는 자리라 끝없이 쌓이지 않게 오래된 것부터 지웁니다. -->
+  <delete id="trim">
+    DELETE FROM memos WHERE id NOT IN (SELECT id FROM memos ORDER BY id DESC LIMIT #{keep})
+  </delete>
+</mapper>

@@ -186,50 +186,69 @@ export function ReceiptPage() {
 
 주문 상세에서 요청 사항을 고칠 수 있게 해 주세요. **접수 상태일 때만** 됩니다. 이미 만들기 시작한 뒤에 바뀌면 직원이 못 보기 때문입니다.
 
-안쪽에서 바깥쪽으로 만들면 길을 잃지 않습니다: 공용 규칙 → SQL → 업무 규칙 → 주소 → 화면.
+안쪽에서 바깥쪽으로 만들면 길을 잃지 않습니다: 입력 규칙 → SQL → 업무 규칙 → 주소 → 화면. Java 파일은 모두 `apps/api/src/main/java/lab/cafe/order/`, SQL은 `apps/api/src/main/resources/mapper/`에 있습니다.
 
 - 확인: 화면에서 버튼을 숨기는 것만으로는 부족합니다. 제조 중인 주문의 메모를 API로 직접 바꾸려 해도 거절돼야 합니다.
 
 <details>
 <summary>정답</summary>
 
-**① 공용 규칙** — `packages/shared/src/order.ts`. 길이 규칙을 두 번 적지 않고 주문 스키마에서 꺼냅니다.
+**① 입력 규칙** — `order` 폴더에 `OrderMemoInput.java`를 만듭니다. 길이는 `OrderCreateInput`의 메모와 같습니다.
 
-```ts
-export const orderMemoSchema = orderCreateSchema.pick({ memo: true });
-```
+```java
+package lab.cafe.order;
 
-**② SQL** — `apps/api/src/repositories/orderRepository.ts`. 상태 조건을 `WHERE`에 함께 넣어, 확인하고 저장하는 사이에 다른 사람이 상태를 바꿔도 안전하게 합니다.
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
 
-```ts
-updateMemo(id: number, memo: string): boolean {
-  return (
-    this.db.run("UPDATE orders SET memo = ? WHERE id = ? AND status = 'received'", memo, id)
-      .changes > 0
-  );
+public record OrderMemoInput(
+        @NotNull(message = "메모가 없으면 빈 글자를 보내 주세요.")
+        @Size(max = 100, message = "100자까지 쓸 수 있습니다.")
+        String memo) {
+
+    public OrderMemoInput {
+        memo = memo == null ? null : memo.strip();
+    }
 }
 ```
 
-**③ 업무 규칙** — `apps/api/src/services/orderService.ts`
+**② SQL** — `OrderMapper.xml`. 상태 조건을 `WHERE`에 함께 넣어, 확인하고 저장하는 사이에 다른 사람이 상태를 바꿔도 안전하게 합니다.
 
-```ts
-changeMemo(id: number, memo: string): OrderDetail {
-  this.get(id); // 없는 주문이면 여기서 404가 됩니다.
-  if (!this.orders.updateMemo(id, memo)) {
-    throw conflict('접수 상태일 때만 요청 사항을 고칠 수 있습니다.');
-  }
-  return this.get(id);
+```xml
+<update id="updateMemo">
+  UPDATE orders SET memo = #{memo} WHERE id = #{id} AND status = 'RECEIVED'
+</update>
+```
+
+짝이 되는 메서드를 `OrderMapper.java`에 더합니다. 돌려주는 숫자는 바뀐 줄 수입니다.
+
+```java
+int updateMemo(@Param("id") long id, @Param("memo") String memo);
+```
+
+**③ 업무 규칙** — `OrderService.java`
+
+```java
+@Transactional
+public OrderDetail changeMemo(long id, String memo) {
+    get(id); // 없는 주문이면 여기서 404가 됩니다.
+    if (orders.updateMemo(id, memo) == 0) {
+        throw AppException.conflict("접수 상태일 때만 요청 사항을 고칠 수 있습니다.");
+    }
+    return get(id);
 }
 ```
 
-**④ 주소** — `apps/api/src/routes/orders.ts`
+**④ 주소** — `OrderController.java`. 로그인 확인은 `SecurityConfig`의 `/api/**` 규칙이 이미 해 줍니다.
 
-```ts
-router.patch('/:id/memo', (req, res) => {
-  const { memo } = parse(orderMemoSchema, req.body);
-  res.json(orders.changeMemo(parseId(req.params.id), memo));
-});
+```java
+@PatchMapping("/{id}/memo")
+OrderDetail changeMemo(@PathVariable long id, @Valid @RequestBody OrderMemoInput input) {
+    return orders.changeMemo(id, input.memo());
+}
 ```
+
+API가 바뀌었으니 `npm run api:types`로 명세와 타입을 다시 만듭니다. 잊으면 `npm test`가 알려 줍니다.
 
 **⑤ 뮤테이션** — `apps/web/src/features/orders/orderQueries.ts`. 응답에 새 주문이 통째로 있으니 상세 캐시를 바로 채웁니다. 목록에는 메모가 나오지 않으므로 무효화하지 않습니다.
 
@@ -290,29 +309,29 @@ function MemoForm({ order }: { order: OrderDetail }) {
 
 ## 과제 6 — 과제 5를 테스트로 지키기
 
-"제조가 시작되면 메모를 고칠 수 없다"가 나중에 실수로 깨지지 않도록 API 테스트를 써 주세요. 다 쓴 뒤에는 ②의 `AND status = 'received'`를 지워 **테스트가 정말 실패하는지** 꼭 확인합니다.
+"제조가 시작되면 메모를 고칠 수 없다"가 나중에 실수로 깨지지 않도록 API 테스트를 써 주세요. 다 쓴 뒤에는 ②의 `AND status = 'RECEIVED'`를 지워 **테스트가 정말 실패하는지** 꼭 확인합니다.
 
-- 볼 파일: `apps/api/test/orders.test.ts`
+- 볼 파일: `apps/api/src/test/java/lab/cafe/OrderTest.java`
 
 <details>
 <summary>정답</summary>
 
-`describe('주문', ...)` 안에 넣습니다.
+`OrderTest` 클래스 안에 넣습니다. `npm test -w @react-lab/api -- -Dtest=OrderTest`로 이 파일만 돌릴 수 있습니다.
 
-```ts
-it('접수 상태일 때만 메모를 고칠 수 있다', async () => {
-  const { loginAs } = await setup();
-  const staff = await loginAs('staff');
-  const { id } = (await staff.post('/api/orders').send(newOrder())).body as OrderSummary;
-  const edit = (memo: string) => staff.patch(`/api/orders/${id}/memo`).send({ memo });
+```java
+@Test
+@DisplayName("접수 상태일 때만 메모를 고칠 수 있다")
+void memo() throws Exception {
+    var staff = browsers.loginAs("STAFF");
+    String url = "/api/orders/" + staff.post("/api/orders", newOrder()).body().get("id").asLong();
 
-  const saved = await edit('얼음 적게').expect(200);
-  expect(saved.body.memo).toBe('얼음 적게');
-  await edit('가'.repeat(101)).expect(400);
+    var saved = staff.patch(url + "/memo", Map.of("memo", "얼음 적게")).expect(200).body();
+    assertThat(saved.get("memo").asString()).isEqualTo("얼음 적게");
+    staff.patch(url + "/memo", Map.of("memo", "가".repeat(101))).expect(400);
 
-  await staff.patch(`/api/orders/${id}/status`).send({ status: 'making' }).expect(200);
-  await edit('얼음 많이').expect(409);
-});
+    staff.patch(url + "/status", Map.of("status", "making")).expect(200);
+    staff.patch(url + "/memo", Map.of("memo", "얼음 많이")).expect(409);
+}
 ```
 
 일부러 고장 냈을 때 실패하지 않는 테스트는 아무것도 지키지 못합니다.

@@ -6,7 +6,7 @@ import { currentUserQuery } from './authQueries';
 
 /**
  * 안쪽 라우트를 보여 줄지 정하는 문지기입니다.
- * 이 검사는 편의를 위한 것이고, 진짜 보안은 서버의 requireRole이 맡습니다.
+ * 이 검사는 편의를 위한 것이고, 진짜 보안은 서버의 SecurityConfig가 맡습니다.
  * 화면 코드는 누구나 고쳐 실행할 수 있기 때문입니다.
  */
 export function RequireAuth({ role }: { role?: Role }) {

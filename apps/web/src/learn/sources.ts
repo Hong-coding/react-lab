@@ -18,12 +18,12 @@ const webRoot = import.meta.glob<string>(['../../test/**/*.{ts,tsx}', '../../vit
   import: 'default',
 });
 const api = import.meta.glob<string>(
-  // 연습용 비밀번호가 든 파일은 화면으로 내보내지 않습니다.
-  ['../../../api/{src,test}/**/*.ts', '!../../../api/src/db/seed-accounts.ts'],
+  // 확장자를 적어 두었으므로 연습용 비밀번호가 든 seed-accounts.json은 화면으로 나가지 않습니다.
+  '../../../api/src/**/*.{java,xml,sql,yml}',
   { query: '?raw', import: 'default' },
 );
 const outside = import.meta.glob<string>(
-  ['../../../../packages/shared/src/*.ts', '../../../../e2e/*.ts'],
+  ['../../../../packages/shared/{src,test}/*.ts', '../../../../e2e/*.ts'],
   { query: '?raw', import: 'default' },
 );
 

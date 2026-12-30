@@ -26,7 +26,10 @@ const topic: Topic = {
   appFiles: [
     ['apps/web/src/features/orders/useOrderStream.ts', '연결을 열고 닫고, 만료되면 다시 잇습니다'],
     ['apps/web/src/features/orders/OrderNotifier.tsx', '소식을 받아 무효화하고 알림을 띄웁니다'],
-    ['apps/api/src/routes/orders.ts', '서버가 SSE를 보내는 부분'],
+    [
+      'apps/api/src/main/java/lab/cafe/order/OrderStream.java',
+      '서버가 열린 연결마다 소식을 보내는 부분',
+    ],
   ],
 };
 export default topic;

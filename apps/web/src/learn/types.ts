@@ -13,6 +13,8 @@ export interface Topic {
   content: string;
   demos: (Example & { title: string; guide: string; more?: string[] })[];
   mistakes: { title: string; why: string; bad: Example; good: Example }[];
+  /** 화면의 버튼 하나가 DB까지 가는 길. 위에서부터 차례로 읽습니다. */
+  flow?: { title: string; files: [path: string, note: string][] };
   /** 이 개념이 실제 서비스 코드에서 쓰인 곳 */
   appFiles: [path: string, note: string][];
 }

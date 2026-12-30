@@ -1,0 +1,6 @@
+# 쓰는 방법은 docs/06-build-deploy.md에 있습니다. 접속 정보는 .env에만 적습니다.
+spring:
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}

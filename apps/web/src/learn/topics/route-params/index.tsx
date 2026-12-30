@@ -28,7 +28,10 @@ const topic: Topic = {
       '번호로 상품을 찾고, 없으면 없는 화면을 보여 줍니다',
     ],
     ['apps/web/src/learn/TopicPage.tsx', '주제가 바뀌면 key로 새로 시작합니다'],
-    ['apps/api/src/routes/orders.ts', 'Express에서는 적은 순서가 중요합니다'],
+    [
+      'apps/api/src/main/java/lab/cafe/order/OrderController.java',
+      '서버도 주소의 번호를 받아 숫자인지 확인합니다',
+    ],
   ],
 };
 export default topic;

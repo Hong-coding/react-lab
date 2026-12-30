@@ -8,7 +8,8 @@ import { api } from '@/shared/api/client';
  */
 export const currentUserQuery = queryOptions({
   queryKey: ['auth', 'me'],
-  queryFn: ({ signal }) => api<User | null>('/auth/me', { signal }),
+  // 로그인한 적이 없으면 서버는 내용 없이(204) 답합니다. 쿼리의 값은 undefined일 수 없어 null로 바꿉니다.
+  queryFn: async ({ signal }) => (await api<User | undefined>('/auth/me', { signal })) ?? null,
   staleTime: 5 * 60_000,
 });
 

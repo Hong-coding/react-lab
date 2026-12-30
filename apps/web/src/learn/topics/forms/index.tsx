@@ -35,8 +35,12 @@ const topic: Topic = {
       'apps/web/src/features/products/ProductForm.tsx',
       '파일 올리기, 서버 오류, 동시 수정까지 다루는 폼',
     ],
-    ['packages/shared/src/product.ts', '화면과 서버가 함께 쓰는 규칙'],
-    ['apps/api/src/lib/validate.ts', '서버에서 같은 스키마로 다시 검사합니다'],
+    ['packages/shared/src/product.ts', '화면의 규칙'],
+    [
+      'apps/api/src/main/java/lab/cafe/product/ProductInput.java',
+      '서버가 자기 규칙으로 다시 검사합니다',
+    ],
+    ['packages/shared/test/contract.test.ts', '두 규칙이 어긋나면 실패하는 테스트'],
   ],
 };
 export default topic;

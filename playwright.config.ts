@@ -40,6 +40,8 @@ export default defineConfig({
       command: 'npm run db:reset && npm run dev:api',
       url: `http://127.0.0.1:${API_PORT}/api/categories`,
       env,
+      // Java를 컴파일하고 켜는 시간까지 넉넉히 기다립니다.
+      timeout: 180_000,
     },
     { command: 'npm run dev -w @react-lab/web -- --port 5191', url: WEB, env },
   ],

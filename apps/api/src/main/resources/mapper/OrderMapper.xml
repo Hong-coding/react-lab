@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="lab.cafe.order.OrderMapper">
+
+  <sql id="selectSummary">
+    SELECT o.id, o.order_no, o.status, o.customer_name, o.total,
+           (SELECT COUNT(*) FROM order_items i WHERE i.order_id = o.id) AS item_count,
+           (SELECT i.product_name FROM order_items i WHERE i.order_id = o.id ORDER BY i.id LIMIT 1) AS first_item_name,
+           o.created_at
+    FROM orders o
+  </sql>
+
+  <!-- OFFSET 대신 "이 번호보다 앞"으로 찾습니다. 기본키를 바로 따라가므로 뒤로 갈수록 느려지지 않습니다. -->
+  <select id="list" resultType="lab.cafe.order.OrderSummary">
+    <include refid="selectSummary"/>
+    <where>
+      <if test="status != null">AND o.status = #{status}</if>
+      <if test="cursor > 0">AND o.id &lt; #{cursor}</if>
+    </where>
+    ORDER BY o.id DESC
+    LIMIT #{limit}
+  </select>
+
+  <select id="findSummary" resultType="lab.cafe.order.OrderSummary">
+    <include refid="selectSummary"/>
+    WHERE o.id = #{id}
+  </select>
+
+  <select id="findExtra" resultType="lab.cafe.order.OrderDetail$Extra">
+    SELECT o.memo, u.name AS created_by
+    FROM orders o
+    JOIN users u ON u.id = o.created_by
+    WHERE o.id = #{id}
+  </select>
+
+  <select id="items" resultType="lab.cafe.order.OrderItem">
+    SELECT id, product_id, product_name, unit_price, quantity
+    FROM order_items
+    WHERE order_id = #{orderId}
+    ORDER BY id
+  </select>
+
+  <select id="logs" resultType="lab.cafe.order.OrderStatusLog">
+    SELECT l.id, l.from_status, l.to_status, u.name AS changed_by, l.changed_at
+    FROM order_status_logs l
+    JOIN users u ON u.id = l.changed_by
+    WHERE l.order_id = #{orderId}
+    ORDER BY l.id
+  </select>
+
+  <select id="findIdByRequest" resultType="long">
+    SELECT id FROM orders WHERE client_request_id = #{clientRequestId}
+  </select>
+
+  <select id="nextOrderNo" resultType="long" useCache="false" flushCache="true">
+    SELECT nextval('order_no_seq')
+  </select>
+
+  <insert id="insert" useGeneratedKeys="true" keyProperty="id" keyColumn="id">
+    INSERT INTO orders (order_no, client_request_id, status, customer_name, memo, total, created_by, created_at)
+    VALUES (#{orderNo}, #{clientRequestId}, 'RECEIVED', #{customerName}, #{memo}, #{total},
+            #{createdBy}, #{createdAt})
+  </insert>
+
+  <!-- 품목마다 INSERT를 따로 보내지 않고 한 번에 넣습니다. -->
+  <insert id="insertItems">
+    INSERT INTO order_items (order_id, product_id, product_name, unit_price, quantity)
+    VALUES
+    <foreach collection="items" item="i" separator=",">
+      (#{id}, #{i.productId}, #{i.productName}, #{i.unitPrice}, #{i.quantity})
+    </foreach>
+  </insert>
+
+  <!-- from이 아직 그대로일 때만 바꿉니다. 두 단말이 동시에 눌러도 한쪽만 성공합니다. -->
+  <update id="updateStatus">
+    UPDATE orders SET status = #{to} WHERE id = #{id} AND status = #{from}
+  </update>
+
+  <insert id="insertLog">
+    INSERT INTO order_status_logs (order_id, from_status, to_status, changed_by, changed_at)
+    VALUES (#{orderId}, #{from, jdbcType=VARCHAR}, #{to}, #{userId}, #{at})
+  </insert>
+</mapper>

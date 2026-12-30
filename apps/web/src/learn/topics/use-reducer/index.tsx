@@ -24,8 +24,14 @@ const topic: Topic = {
     },
   ],
   appFiles: [
-    ['packages/shared/src/order.ts', 'NEXT_STATUSES 표가 주문 상태의 이동 규칙을 한 곳에 모읍니다'],
-    ['apps/web/src/features/orders/OrderDetailPage.tsx', '그 표로 누를 수 있는 버튼을 정합니다'],
+    [
+      'apps/api/src/main/java/lab/cafe/order/OrderStatus.java',
+      '주문 상태의 이동 규칙을 한 곳에 모읍니다',
+    ],
+    [
+      'apps/web/src/features/orders/OrderDetailPage.tsx',
+      '서버가 그 규칙으로 고른 nextStatuses만큼 버튼을 그립니다',
+    ],
   ],
 };
 export default topic;

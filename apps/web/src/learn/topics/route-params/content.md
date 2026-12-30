@@ -22,7 +22,7 @@
 
 ### 겹쳐 보이는 주소
 
-`/products/new`와 `/products/:productId`가 함께 있으면 어느 쪽일까요? React Router는 적은 순서가 아니라 **더 구체적인 쪽**을 고르므로 `new`가 이깁니다. 반면 Express는 적은 순서대로 봅니다. 이 저장소의 `orders.ts` 라우트에서 `/stream`이 `/:id`보다 위에 있는 이유입니다.
+`/products/new`와 `/products/:productId`가 함께 있으면 어느 쪽일까요? React Router는 적은 순서가 아니라 **더 구체적인 쪽**을 고르므로 `new`가 이깁니다. 이 저장소의 서버(Spring)도 같은 방식이라, `OrderController.java`에서 `/stream`과 `/{id}` 중 무엇을 먼저 적어도 됩니다. 반면 Express처럼 **적은 순서대로** 보는 도구도 있습니다. 그런 곳에서는 `/stream`을 위에 두지 않으면 `stream`이 번호로 취급됩니다.
 
 ## 과제
 

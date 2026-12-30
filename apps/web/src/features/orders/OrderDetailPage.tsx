@@ -1,4 +1,4 @@
-import { NEXT_STATUSES, ORDER_STATUS_LABEL, type OrderDetail } from '@react-lab/shared';
+import { ORDER_STATUS_LABEL, type OrderDetail } from '@react-lab/shared';
 import { useQuery } from '@tanstack/react-query';
 import { Link, useParams } from 'react-router';
 import { NotFoundPage } from '@/app/RouteErrorPage';
@@ -81,8 +81,8 @@ export function OrderDetailPage() {
 
 function StatusActions({ order }: { order: OrderDetail }) {
   const change = useChangeStatus(order.id);
-  // 어떤 버튼을 보일지는 서버와 함께 쓰는 표에서 나옵니다. 조건문을 화면에 따로 적지 않습니다.
-  const next = NEXT_STATUSES[order.status];
+  // 어떤 버튼을 보일지는 서버가 정해 보냅니다. 화면에 규칙을 따로 적으면 둘이 어긋날 수 있습니다.
+  const next = order.nextStatuses;
   if (next.length === 0) return null;
   return (
     <div className="row">

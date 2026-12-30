@@ -26,7 +26,10 @@ const topic: Topic = {
   appFiles: [
     ['apps/web/src/features/orders/OrderListPage.tsx', '커서 방식의 무한 스크롤'],
     ['apps/web/src/shared/hooks/useInView.ts', '바닥을 알아채는 훅'],
-    ['apps/api/src/repositories/orderRepository.ts', '한 건 더 읽어 다음이 있는지 알아냅니다'],
+    [
+      'apps/api/src/main/java/lab/cafe/order/OrderService.java',
+      '한 건 더 읽어 다음이 있는지 알아냅니다',
+    ],
   ],
 };
 export default topic;

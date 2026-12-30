@@ -24,7 +24,10 @@ const topic: Topic = {
   appFiles: [
     ['apps/web/test/CupCounter.test.tsx', '이 예제의 테스트'],
     ['apps/web/test/products.test.tsx', '검색·낙관적 업데이트를 fetch만 바꿔 확인합니다'],
-    ['apps/api/test/orders.test.ts', '금액, 중복 주문, 상태 순서를 진짜 DB로 확인합니다'],
+    [
+      'apps/api/src/test/java/lab/cafe/OrderTest.java',
+      '금액, 중복 주문, 상태 순서를 진짜 DB로 확인합니다',
+    ],
     ['e2e/order-flow.spec.ts', '브라우저로 주문 전체를 확인합니다'],
   ],
 };

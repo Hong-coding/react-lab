@@ -1,8 +1,8 @@
 import { expect, type Page } from '@playwright/test';
-import { SEED_ACCOUNTS } from '../apps/api/src/db/seed-accounts';
+import accounts from '../apps/api/src/main/resources/seed-accounts.json' with { type: 'json' };
 
 function accountOf(role: 'admin' | 'staff') {
-  const account = SEED_ACCOUNTS.find((a) => a.role === role);
+  const account = accounts.find((a) => a.role === role.toUpperCase());
   if (!account) throw new Error(`시드 계정이 없습니다: ${role}`);
   return account;
 }

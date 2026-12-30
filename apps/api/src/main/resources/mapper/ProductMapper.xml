@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!-- #{값}은 SQL과 값을 따로 보내므로 안전합니다. ${값}은 글자를 그대로 이어 붙여 인젝션이 되므로 쓰지 않습니다. -->
+<mapper namespace="lab.cafe.product.ProductMapper">
+
+  <select id="categories" resultType="lab.cafe.product.Category">
+    SELECT id, slug, name FROM categories ORDER BY id
+  </select>
+
+  <select id="hasCategory" resultType="boolean">
+    SELECT COUNT(*) > 0 FROM categories WHERE id = #{id}
+  </select>
+
+  <sql id="selectProduct">
+    SELECT p.id, p.name, p.category_id, c.slug AS category_slug, c.name AS category_name,
+           p.price, p.description, p.image_url, p.sold_out,
+           (l.user_id IS NOT NULL) AS liked, p.version, p.updated_at
+    FROM products p
+    JOIN categories c ON c.id = p.category_id
+    LEFT JOIN product_likes l ON l.product_id = p.id AND l.user_id = #{userId}
+  </sql>
+
+  <select id="count" resultType="long">
+    SELECT COUNT(*)
+    FROM products p
+    JOIN categories c ON c.id = p.category_id
+    WHERE p.deleted = FALSE
+    <if test="q != ''">AND LOWER(p.name) LIKE #{likePattern} ESCAPE '\'</if>
+    <if test="category != ''">AND c.slug = #{category}</if>
+    <if test="available">AND p.sold_out = FALSE</if>
+  </select>
+
+  <select id="list" resultType="lab.cafe.product.Product">
+    <include refid="selectProduct"/>
+    WHERE p.deleted = FALSE
+    <if test="query.q != ''">AND LOWER(p.name) LIKE #{query.likePattern} ESCAPE '\'</if>
+    <if test="query.category != ''">AND c.slug = #{query.category}</if>
+    <if test="query.available">AND p.sold_out = FALSE</if>
+    <!-- 마지막에 id를 넣어야 값이 같은 상품의 순서가 쪽마다 흔들리지 않습니다. -->
+    ORDER BY
+    <choose>
+      <when test="query.sort.name() == 'NAME'">p.name, p.id</when>
+      <when test="query.sort.name() == 'PRICE_ASC'">p.price, p.id</when>
+      <when test="query.sort.name() == 'PRICE_DESC'">p.price DESC, p.id</when>
+      <otherwise>p.id DESC</otherwise>
+    </choose>
+    LIMIT #{query.pageSize} OFFSET #{query.offset}
+  </select>
+
+  <select id="find" resultType="lab.cafe.product.Product">
+    <include refid="selectProduct"/>
+    WHERE p.id = #{id} AND p.deleted = FALSE
+  </select>
+
+  <insert id="insert" useGeneratedKeys="true" keyProperty="id" keyColumn="id">
+    INSERT INTO products (category_id, name, price, description, image_url, sold_out, updated_at)
+    VALUES (#{input.categoryId}, #{input.name}, #{input.price}, #{input.description},
+            #{input.imageUrl}, #{input.soldOut}, #{now})
+  </insert>
+
+  <!-- version이 같을 때만 고칩니다. 0건이면 그사이 다른 사람이 먼저 고친 것입니다. -->
+  <update id="update">
+    UPDATE products
+    SET category_id = #{input.categoryId}, name = #{input.name}, price = #{input.price},
+        description = #{input.description}, image_url = #{input.imageUrl}, sold_out = #{input.soldOut},
+        updated_at = #{now}, version = version + 1
+    WHERE id = #{id} AND version = #{input.version} AND deleted = FALSE
+  </update>
+
+  <update id="softDelete">
+    UPDATE products SET deleted = TRUE WHERE id = #{id} AND deleted = FALSE
+  </update>
+
+  <!-- 두 번 눌려도 결과가 같습니다(멱등). 재시도해도 안전한 API가 됩니다. -->
+  <insert id="like">
+    INSERT INTO product_likes (user_id, product_id) VALUES (#{userId}, #{productId})
+    ON CONFLICT DO NOTHING
+  </insert>
+
+  <delete id="unlike">
+    DELETE FROM product_likes WHERE user_id = #{userId} AND product_id = #{productId}
+  </delete>
+</mapper>

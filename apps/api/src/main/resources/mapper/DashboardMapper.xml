@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!-- 취소된 주문은 매출에서 뺍니다. -->
+<mapper namespace="lab.cafe.dashboard.DashboardMapper">
+
+  <select id="totals" resultType="lab.cafe.dashboard.DashboardSummary$Totals">
+    SELECT COALESCE(SUM(CASE WHEN status &lt;&gt; 'CANCELLED' THEN total END), 0) AS total_sales,
+           COUNT(CASE WHEN status &lt;&gt; 'CANCELLED' THEN 1 END) AS order_count,
+           COUNT(CASE WHEN status = 'CANCELLED' THEN 1 END) AS cancelled_count
+    FROM orders
+    WHERE created_at &gt;= #{since}
+  </select>
+
+  <!-- 어느 시간대의 "하루"인지 분명히 적습니다. UTC로 묶으면 아침 주문이 전날로 잡힙니다. -->
+  <select id="daily" resultType="lab.cafe.dashboard.DashboardSummary$DailySales">
+    SELECT sale_date AS "date", SUM(total) AS sales, COUNT(*) AS orders
+    FROM (
+      SELECT CAST(created_at AT TIME ZONE #{zone} AS DATE) AS sale_date, total
+      FROM orders
+      WHERE created_at &gt;= #{since} AND status &lt;&gt; 'CANCELLED'
+    ) d
+    GROUP BY sale_date
+    ORDER BY sale_date
+  </select>
+
+  <select id="topProducts" resultType="lab.cafe.dashboard.DashboardSummary$TopProduct">
+    SELECT i.product_id, MAX(i.product_name) AS name, SUM(i.quantity) AS quantity,
+           SUM(i.quantity * i.unit_price) AS sales
+    FROM order_items i
+    JOIN orders o ON o.id = i.order_id
+    WHERE o.created_at &gt;= #{since} AND o.status &lt;&gt; 'CANCELLED'
+    GROUP BY i.product_id
+    ORDER BY quantity DESC, sales DESC, i.product_id
+    LIMIT #{limit}
+  </select>
+</mapper>

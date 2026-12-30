@@ -1,7 +1,14 @@
 import { z } from 'zod';
+import type { OrderCreateInput, OrderStatus } from './api';
 
-export const ORDER_STATUSES = ['received', 'making', 'ready', 'completed', 'cancelled'] as const;
-export type OrderStatus = (typeof ORDER_STATUSES)[number];
+/** 화면에 보일 순서입니다. 서버에 없는 상태를 적으면 satisfies가 막습니다. */
+export const ORDER_STATUSES = [
+  'received',
+  'making',
+  'ready',
+  'completed',
+  'cancelled',
+] as const satisfies readonly OrderStatus[];
 
 export const ORDER_STATUS_LABEL: Record<OrderStatus, string> = {
   received: '접수',
@@ -9,18 +16,6 @@ export const ORDER_STATUS_LABEL: Record<OrderStatus, string> = {
   ready: '준비 완료',
   completed: '전달 완료',
   cancelled: '취소',
-};
-
-/**
- * 어떤 상태에서 어떤 상태로 갈 수 있는지를 표 하나로 둡니다.
- * 화면은 이 표로 버튼을 그리고, 서버는 같은 표로 요청을 거절합니다.
- */
-export const NEXT_STATUSES: Record<OrderStatus, readonly OrderStatus[]> = {
-  received: ['making', 'cancelled'],
-  making: ['ready', 'cancelled'],
-  ready: ['completed'],
-  completed: [],
-  cancelled: [],
 };
 
 export const MAX_QUANTITY = 20;
@@ -44,53 +39,8 @@ export const orderCreateSchema = z.object({
     )
     .min(1, '상품을 하나 이상 담아 주세요.')
     .max(30, '한 번에 30종류까지 주문할 수 있습니다.'),
-});
-export type OrderCreateInput = z.infer<typeof orderCreateSchema>;
-
-export const orderStatusSchema = z.object({ status: z.enum(ORDER_STATUSES) });
+}) satisfies z.ZodType<OrderCreateInput>;
 
 export const orderListQuerySchema = z.object({
   status: z.enum(ORDER_STATUSES).optional().catch(undefined),
-  cursor: z.coerce.number().int().positive().optional().catch(undefined),
-  limit: z.coerce.number().int().min(1).max(50).catch(15),
 });
-export type OrderListQuery = z.infer<typeof orderListQuerySchema>;
-
-export interface OrderSummary {
-  id: number;
-  orderNo: string;
-  status: OrderStatus;
-  customerName: string;
-  total: number;
-  itemCount: number;
-  /** 목록에서 "아메리카노 외 2건"을 그릴 때 씁니다. */
-  firstItemName: string;
-  createdAt: string;
-}
-
-export interface OrderItem {
-  id: number;
-  productId: number;
-  productName: string;
-  unitPrice: number;
-  quantity: number;
-}
-
-export interface OrderStatusLog {
-  id: number;
-  fromStatus: OrderStatus | null;
-  toStatus: OrderStatus;
-  changedBy: string;
-  changedAt: string;
-}
-
-export interface OrderDetail extends OrderSummary {
-  memo: string;
-  createdBy: string;
-  items: OrderItem[];
-  logs: OrderStatusLog[];
-}
-
-/** SSE로 흘려보내는 알림. type으로 구분하는 유니언이라 switch에서 빠뜨린 경우를 타입이 잡아 줍니다. */
-export type OrderEvent =
-  { type: 'order-created'; order: OrderSummary } | { type: 'order-status'; order: OrderSummary };

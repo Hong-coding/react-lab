@@ -33,7 +33,7 @@ export function ProductForm({ product }: { product?: Product }) {
     control,
     formState: { errors, isDirty },
   } = useForm<ProductInput>({
-    // 서버와 같은 스키마로 검사하므로 규칙이 두 곳에서 어긋날 일이 없습니다.
+    // 서버도 같은 규칙으로 다시 검사합니다. 여기서는 보내기 전에 바로 알려 주는 것이 목적입니다.
     resolver: zodResolver(productInputSchema),
     defaultValues: {
       name: product?.name ?? '',

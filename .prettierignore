@@ -1,6 +1,9 @@
 node_modules
 dist
 apps/api/data
+apps/api/target
+packages/shared/openapi.json
+packages/shared/src/api-types.gen.ts
 package-lock.json
 test-results
 playwright-report

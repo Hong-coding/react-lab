@@ -1,0 +1,15 @@
+springdoc:
+  api-docs:
+    enabled: true
+  swagger-ui:
+    enabled: true
+    path: /swagger-ui.html
+
+logging:
+  level:
+    # 화면에서 누른 버튼이 어떤 SQL이 되는지 터미널에서 봅니다.
+    # auth는 뺐습니다. 파라미터까지 찍히므로 토큰 해시 같은 값이 로그에 남기 때문입니다.
+    lab.cafe.product: debug
+    lab.cafe.order: debug
+    lab.cafe.dashboard: debug
+    lab.cafe.memo: debug

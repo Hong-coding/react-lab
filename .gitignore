@@ -5,6 +5,7 @@ dist/
 *.log
 # 실행하면 자동으로 만들어지는 DB와 업로드 파일
 apps/api/data/
+apps/api/target/
 test-results/
 playwright-report/
 .e2e/

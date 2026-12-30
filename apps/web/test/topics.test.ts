@@ -27,6 +27,7 @@ describe.each(loaded)('학습 주제 $entry.slug', ({ entry, topic }) => {
       ...topic.demos.flatMap((d) => [d.file, ...(d.more ?? [])].map((f) => folder + f)),
       ...topic.mistakes.flatMap((m) => [folder + m.bad.file, folder + m.good.file]),
       ...topic.appFiles.map(([path]) => path),
+      ...(topic.flow?.files.map(([path]) => path) ?? []),
     ];
     expect(files.filter((f) => !hasSource(f))).toEqual([]);
   });

@@ -25,8 +25,8 @@ const topic: Topic = {
   ],
   appFiles: [
     ['apps/web/src/shared/api/client.ts', 'refreshOnce가 갱신을 하나로 모읍니다'],
-    ['apps/api/src/services/authService.ts', '토큰 만들기, 회전, 해시 저장'],
-    ['apps/api/src/routes/auth.ts', '쿠키 옵션과 그 이유'],
+    ['apps/api/src/main/java/lab/cafe/auth/AuthService.java', '토큰 만들기, 회전, 해시 저장'],
+    ['apps/api/src/main/java/lab/cafe/auth/TokenCookies.java', '쿠키 옵션과 그 이유'],
   ],
 };
 export default topic;

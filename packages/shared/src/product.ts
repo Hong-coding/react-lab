@@ -1,30 +1,12 @@
 import { z } from 'zod';
+import type { ProductInput, ProductSort } from './api';
 
-export interface Category {
-  id: number;
-  slug: string;
-  name: string;
-}
-
-export interface Product {
-  id: number;
-  name: string;
-  categoryId: number;
-  categorySlug: string;
-  categoryName: string;
-  price: number;
-  description: string;
-  imageUrl: string | null;
-  soldOut: boolean;
-  /** 로그인한 사용자의 즐겨찾기 여부. 로그인하지 않았으면 항상 false입니다. */
-  liked: boolean;
-  /** 수정할 때마다 1씩 오릅니다. 동시에 고친 사람이 있는지 이 값으로 알아냅니다. */
-  version: number;
-  updatedAt: string;
-}
-
-export const PRODUCT_SORTS = ['newest', 'name', 'price-asc', 'price-desc'] as const;
-export type ProductSort = (typeof PRODUCT_SORTS)[number];
+export const PRODUCT_SORTS = [
+  'newest',
+  'name',
+  'price-asc',
+  'price-desc',
+] as const satisfies readonly ProductSort[];
 
 export const PRODUCT_SORT_LABEL: Record<ProductSort, string> = {
   newest: '새로 나온 순',
@@ -47,7 +29,10 @@ export const productListQuerySchema = z.object({
 });
 export type ProductListQuery = z.infer<typeof productListQuerySchema>;
 
-/** 등록과 수정 폼이 함께 씁니다. 화면과 서버가 같은 규칙으로 검사합니다. */
+/**
+ * 등록과 수정 폼이 함께 씁니다. 서버는 이 파일을 믿지 않고 자기 규칙(ProductInput.java)으로 다시 검사합니다.
+ * 규칙이 두 곳에 있는 대신, 길이와 범위가 어긋나면 test/contract.test.ts가 알려 줍니다.
+ */
 export const productInputSchema = z.object({
   name: z.string().trim().min(1, '상품 이름을 입력해 주세요.').max(40, '40자까지 쓸 수 있습니다.'),
   categoryId: z.number({ error: '분류를 골라 주세요.' }).int().positive('분류를 골라 주세요.'),
@@ -63,13 +48,7 @@ export const productInputSchema = z.object({
     .regex(/^\/api\/uploads\/[a-f0-9-]+\.(png|jpg|webp)$/, '올린 이미지만 쓸 수 있습니다.')
     .nullable(),
   soldOut: z.boolean(),
-});
-export type ProductInput = z.infer<typeof productInputSchema>;
-
-export const productUpdateSchema = productInputSchema.extend({
-  version: z.number().int().positive(),
-});
-export type ProductUpdateInput = z.infer<typeof productUpdateSchema>;
+}) satisfies z.ZodType<ProductInput>;
 
 export const IMAGE_MAX_BYTES = 2 * 1024 * 1024;
 export const IMAGE_TYPES = ['image/png', 'image/jpeg', 'image/webp'] as const;

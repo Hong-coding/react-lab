@@ -2,6 +2,12 @@ import { describe, expect, it } from 'vitest';
 import { setup } from './helpers';
 
 describe('인증', () => {
+  it('로그인한 적이 없으면 오류가 아니라 null을 준다', async () => {
+    const { anonymous } = await setup();
+    const res = await anonymous.get('/api/auth/me').expect(200);
+    expect(res.body).toBeNull();
+  });
+
   it('로그인하면 토큰을 자바스크립트가 못 읽는 쿠키로만 준다', async () => {
     const { anonymous } = await setup();
     const { SEED_ACCOUNTS } = await import('../src/db/seed-accounts');

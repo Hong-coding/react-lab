@@ -36,7 +36,7 @@
 
 ```tsx
 const [phone, setPhone] = useState('');
-<input value={phone} onChange={(e) => setPhone(e.target.value.replace(/\D/g, ''))} />;
+<input value={phone} onChange={(e) => setPhone(e.target.value.replace(/\D/g, ''))} />
 ```
 
 ### 비제어 폼을 제출한 뒤 비워 보세요

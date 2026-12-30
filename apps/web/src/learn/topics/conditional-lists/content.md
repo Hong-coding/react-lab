@@ -42,9 +42,7 @@ key가 바뀌면 React는 다른 것으로 보고 새로 만듭니다. 상품 �
 #### 정답
 
 ```tsx
-{
-  found.length > 0 && <p>{found.length}개를 찾았습니다</p>;
-}
+{found.length > 0 && <p>{found.length}개를 찾았습니다</p>}
 ```
 
 ### 품절 상품을 맨 아래로 보내 보세요

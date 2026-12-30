@@ -54,7 +54,7 @@ const [attempt, setAttempt] = useState(0);
 useEffect(() => {
   /* ... */
 }, [category, attempt]);
-<button onClick={() => setAttempt((n) => n + 1)}>다시 시도</button>;
+<button onClick={() => setAttempt((n) => n + 1)}>다시 시도</button>
 ```
 
 ### 예제의 abort를 지우고 지연을 켠 채 빠르게 눌러 보세요

@@ -15,10 +15,8 @@
 `ProductCard`의 이름 아래에 넣습니다. 자른 글은 계산하면 나오는 값이므로 state가 필요 없습니다.
 
 ```tsx
-<strong>{product.name}</strong>;
-{
-  product.description !== '' && <small className="soft">{shorten(product.description)}</small>;
-}
+<strong>{product.name}</strong>
+{product.description !== '' && <small className="soft">{shorten(product.description)}</small>}
 ```
 
 ```tsx
@@ -69,16 +67,14 @@ const [hidden, setHidden] = useLocalStorage('react-lab:hide-guide', false);
 ```
 
 ```tsx
-{
-  !hidden && (
-    <section className="card">
-      {/* 원래 내용 */}
-      <button type="button" className="btn" onClick={() => setHidden(true)}>
-        다시 보지 않기
-      </button>
-    </section>
-  );
-}
+{!hidden && (
+  <section className="card">
+    {/* 원래 내용 */}
+    <button type="button" className="btn" onClick={() => setHidden(true)}>
+      다시 보지 않기
+    </button>
+  </section>
+)}
 ```
 
 `localStorage`는 React 바깥에 있으므로 effect가 맞는 자리입니다.
@@ -283,13 +279,11 @@ function MemoForm({ order }: { order: OrderDetail }) {
 `{order.memo && <p>…</p>}`를 다음으로 바꿉니다.
 
 ```tsx
-{
-  order.status === 'received' ? (
-    <MemoForm order={order} />
-  ) : (
-    order.memo && <p>요청 사항: {order.memo}</p>
-  );
-}
+{order.status === 'received' ? (
+  <MemoForm order={order} />
+) : (
+  order.memo && <p>요청 사항: {order.memo}</p>
+)}
 ```
 
 </details>

@@ -12,7 +12,7 @@
 아래 두 줄은 같은 뜻입니다.
 
 ```tsx
-<Badge tone="new">새 메뉴</Badge>;
+<Badge tone="new">새 메뉴</Badge>
 jsx(Badge, { tone: 'new', children: '새 메뉴' });
 ```
 

@@ -9,7 +9,7 @@ export const apiDir = path.join(root, 'apps/api');
 const windows = process.platform === 'win32';
 
 /** 이미 있는 환경 변수를 덮지 않으므로, 먼저 읽은 쪽(.env.local)이 이깁니다. JAVA_HOME만 예외입니다. */
-function loadEnv() {
+export function loadEnv() {
   const system = process.env.JAVA_HOME;
   delete process.env.JAVA_HOME;
   for (const name of ['.env.local', '.env']) {

@@ -12,11 +12,11 @@ import {
 import net from 'node:net';
 import path from 'node:path';
 import process from 'node:process';
-import { apiDir, findJava, maven, root } from './java.mjs';
+import { apiDir, findJava, loadEnv, maven, root } from './java.mjs';
 
 /**
  * API 서버를 다루는 명령을 모았습니다. Java를 고르고, 컴파일하고, 켜고, 함께 끄는 일을 합니다.
- * 사용: node scripts/api.mjs dev | build | start | test | reset
+ * 사용: node scripts/api.mjs dev | build | start | test | wait | reset
  */
 const [command = '', ...rest] = process.argv.slice(2);
 const target = path.join(apiDir, 'target');
@@ -111,6 +111,12 @@ const commands = {
     process.exit(code);
   },
 
+  /** API가 켜질 때까지 기다립니다. 화면이 먼저 뜨면 첫 요청이 모두 실패하기 때문입니다. */
+  async wait() {
+    loadEnv();
+    while (!(await portOpen())) await new Promise((resolve) => setTimeout(resolve, 300));
+  },
+
   /** 예시 데이터를 처음 상태로 되돌립니다. 다음에 서버를 켤 때 Flyway가 다시 만듭니다. */
   async reset() {
     findJava();
@@ -178,17 +184,25 @@ function run(java, args, { exitTogether = false } = {}) {
   };
 }
 
-function failIfPortUsed() {
-  const port = Number(process.env.API_PORT || 4190);
+const apiPort = () => Number(process.env.API_PORT || 4190);
+
+function portOpen() {
   return new Promise((resolve) => {
-    const socket = net.connect(port, '127.0.0.1');
+    const socket = net.connect(apiPort(), '127.0.0.1');
     socket.once('connect', () => {
-      fail(
-        `${port} 포트를 다른 프로그램이 쓰고 있습니다. 켜 둔 서버를 끄거나 .env의 API_PORT를 바꿔 주세요.`,
-      );
+      socket.destroy();
+      resolve(true);
     });
-    socket.once('error', () => resolve());
+    socket.once('error', () => resolve(false));
   });
+}
+
+async function failIfPortUsed() {
+  if (await portOpen()) {
+    fail(
+      `${apiPort()} 포트를 다른 프로그램이 쓰고 있습니다. 켜 둔 서버를 끄거나 .env의 API_PORT를 바꿔 주세요.`,
+    );
+  }
 }
 
 const isNewer = (file, than) => existsSync(file) && statSync(file).mtimeMs > statSync(than).mtimeMs;

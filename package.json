@@ -12,7 +12,7 @@
     "node": ">=22.13"
   },
   "scripts": {
-    "dev": "concurrently -k -n api,web -c yellow,cyan \"npm run dev -w @react-lab/api\" \"npm run dev -w @react-lab/web\"",
+    "dev": "concurrently -k -n api,web -c yellow,cyan \"npm run dev -w @react-lab/api\" \"node scripts/api.mjs wait && npm run dev -w @react-lab/web\"",
     "dev:api": "npm run dev -w @react-lab/api",
     "dev:web": "npm run dev -w @react-lab/web",
     "build": "npm run build -w @react-lab/web && npm run build -w @react-lab/api",

@@ -19,7 +19,7 @@ const topic: Topic = {
   mistakes: [
     {
       title: '컴포넌트 안에서 lazy 부르기',
-      why: '메모를 적고 숫자를 눌러 보세요. 잘못된 예는 메모가 지워집니다.',
+      why: '숫자를 여러 번 눌러 보세요. 잘못된 예는 누를 때마다 메모칸이 사라지고 "불러오는 중"이 나옵니다. 차이가 잘 보이도록 내려받는 데 0.7초가 걸리게 했습니다.',
       bad: { file: 'Inside.bad.tsx', Component: Bad },
       good: { file: 'Inside.good.tsx', Component: Good },
     },

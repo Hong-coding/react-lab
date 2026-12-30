@@ -1,7 +1,8 @@
 import { lazy, Suspense, useState } from 'react';
+import { wait } from '../../ui/helpers';
 
 // 파일 바깥쪽에서 한 번만 만듭니다.
-const Memo = lazy(() => import('./MemoBox'));
+const Memo = lazy(() => wait(700).then(() => import('./MemoBox')));
 
 export default function Page() {
   const [count, setCount] = useState(0);

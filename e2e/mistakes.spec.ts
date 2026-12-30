@@ -15,7 +15,14 @@ const renders = async (box: Locator) =>
 /** 어떤 조작이 렌더를 몇 번 일으켰는지 잽니다. */
 async function rendersBy(box: Locator, action: () => Promise<unknown>) {
   await expect(badge(box)).toContainText('회');
-  const before = await renders(box);
+  // 늦게 도착한 응답이 일으킨 렌더가 섞이지 않게, 숫자가 멈춘 뒤에 잽니다.
+  await box.page().waitForLoadState('networkidle');
+  let before = await renders(box);
+  for (let now = -1; now !== before;) {
+    before = await renders(box);
+    await box.page().waitForTimeout(300);
+    now = await renders(box);
+  }
   await action();
   await box.page().waitForTimeout(200);
   return (await renders(box)) - before;

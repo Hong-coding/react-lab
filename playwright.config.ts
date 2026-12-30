@@ -22,6 +22,7 @@ export default defineConfig({
   fullyParallel: true,
   // 처음 켠 Vite는 파일을 그때그때 바꿔 주느라 첫 화면이 느립니다.
   timeout: 60_000,
+  expect: { timeout: 15_000 },
   reporter: 'list',
   // 로그인처럼 바탕이 깨지면 모두 실패하므로, 끝까지 기다리지 않고 멈춥니다.
   maxFailures: 15,

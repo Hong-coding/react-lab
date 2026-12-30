@@ -46,14 +46,14 @@ npm run dev
 
 ## 명령
 
-| 명령                                 | 하는 일                                                                              |
-| ------------------------------------ | ------------------------------------------------------------------------------------ |
-| `npm run dev`                        | API(4190)와 화면(5190)을 함께 켭니다                                                 |
-| `npm test`                           | API 통합 테스트와 화면 테스트                                                        |
-| `npm run test:e2e`                   | 실제 브라우저로 주문 흐름과 모든 학습 화면을 확인합니다. PC에 설치된 Chrome을 씁니다 |
-| `npm run typecheck` / `npm run lint` | 타입 검사 / 코드 규칙과 서식 검사                                                    |
-| `npm run build` → `npm start`        | 배포용으로 만들어 <http://localhost:4190>에서 실행합니다                             |
-| `npm run db:reset`                   | 예시 데이터를 처음 상태로 되돌립니다. 개발 서버를 끄고 실행합니다                    |
+| 명령                                 | 하는 일                                                                                           |
+| ------------------------------------ | ------------------------------------------------------------------------------------------------- |
+| `npm run dev`                        | API(4190)와 화면(5190)을 함께 켭니다                                                              |
+| `npm test`                           | API 통합 테스트와 화면 테스트                                                                     |
+| `npm run test:e2e`                   | 실제 브라우저로 주문 흐름과 모든 학습 화면을 확인합니다. PC에 설치된 Chrome을 쓰고 몇 분 걸립니다 |
+| `npm run typecheck` / `npm run lint` | 타입 검사 / 코드 규칙과 서식 검사                                                                 |
+| `npm run build` → `npm start`        | 배포용으로 만들어 <http://localhost:4190>에서 실행합니다                                          |
+| `npm run db:reset`                   | 예시 데이터를 처음 상태로 되돌립니다. 개발 서버를 끄고 실행합니다                                 |
 
 Chrome이 없다면 `E2E_BROWSER` 환경 변수를 `msedge`로 바꾸거나, `npx playwright install chromium`을 실행한 뒤 `chromium`으로 바꿉니다.
 
@@ -75,6 +75,7 @@ Chrome이 없다면 `E2E_BROWSER` 환경 변수를 `msedge`로 바꾸거나, `np
 ## 다루지 않는 것
 
 - **서버 렌더링**(Next.js, React Router의 framework 모드)과 **서버 컴포넌트**
+- `useLayoutEffect`, `useImperativeHandle`처럼 드물게 쓰는 훅
 - 다국어 처리, 애니메이션 라이브러리, React Native
 - 여러 서버로 나눠 운영하는 방법. SQLite와 메모리 알림은 서버 한 대를 전제로 합니다.
 

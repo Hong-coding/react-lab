@@ -10,7 +10,12 @@ spring:
 
 logging:
   level:
+    # 개발 모드의 SQL 기록까지 끕니다. 실패한 테스트의 이유가 묻히지 않게 합니다.
     lab.cafe: warn
+    lab.cafe.product: warn
+    lab.cafe.order: warn
+    lab.cafe.dashboard: warn
+    lab.cafe.memo: warn
 
 lab:
   data-dir: target/test-data

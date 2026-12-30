@@ -12,9 +12,15 @@ Prism.languages.insertBefore('java', 'function', {
   annotation: { pattern: /@\w+(?:\.\w+)*/, alias: 'attr-name' },
 });
 
+// XML 첫 줄의 기본색이 남색이라 어두운 바탕에서 읽히지 않습니다. 주석과 같은 밝기로 바꿉니다.
+const theme = {
+  ...themes.vsDark,
+  styles: [...themes.vsDark.styles, { types: ['prolog'], style: { color: '#9cdcfe' } }],
+};
+
 export function Code({ code, language = 'tsx' }: { code: string; language?: string }) {
   return (
-    <Highlight code={code.trimEnd()} language={language} theme={themes.vsDark}>
+    <Highlight code={code.trimEnd()} language={language} theme={theme}>
       {({ tokens, getLineProps, getTokenProps }) => (
         // 가로로 긴 코드는 이 상자 안에서만 스크롤합니다. tabIndex가 있어야 키보드로도 스크롤됩니다.
         // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex
